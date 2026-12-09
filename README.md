@@ -1,5 +1,7 @@
 # Desert dust in N'Djamena (Chad) PM2.5: observations and WRF-Chem
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25018306.svg)](https://doi.org/10.5281/zenodo.25018306)
+
 **Question.** What share of the PM2.5 measured in N'Djamena in the dry season comes from desert dust (Sahara, Bodélé
 Depression), and what share from local pollution (combustion, dust raised in the city)?
 
@@ -76,7 +78,8 @@ The rules of each test were written before the calculation; they are in the head
 ## Citation
 
 Mahamat Ali Ousmane (2026). *Desert dust in N'Djamena (Chad) PM2.5: observations and WRF-Chem* (version 1.0.0).
-See `CITATION.cff`.
+Zenodo. https://doi.org/10.5281/zenodo.25018307 (all versions: https://doi.org/10.5281/zenodo.25018306) — see also
+`CITATION.cff`.
 
 Author: Mahamat Ali Ousmane — ORCID [0009-0009-6013-2834](https://orcid.org/0009-0009-6013-2834) — contact:
 mahamatmoud@gmail.com
