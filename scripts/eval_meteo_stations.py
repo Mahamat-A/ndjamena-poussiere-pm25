@@ -125,15 +125,15 @@ print(txt); (B / "synthese/eval_meteo_stations.txt").write_text(txt + "\n")
 fig, ax = plt.subplots(1, 3, figsize=(16, 5))
 cf = {"F1 propre": "#7a9cc6", "F2 poussière": "#b3352a", "F3 propre": "#2c5d8f", "F5 propre": "#9a9a9a"}
 for fen, g_ in T.groupby("fenêtre"):
-    ax[0].scatter(g_.v_obs, g_.v_wrf, s=28, color=cf[fen], label=fen)
+    ax[0].scatter(g_.v_obs, g_.v_wrf, s=28, color=cf[fen], label=fen.replace("propre", "clean").replace("poussière", "dust"))
     ax[1].scatter(g_.lat, g_.biais_v_nuit, s=28, color=cf[fen], marker="v"); ax[1].scatter(g_.lat, g_.biais_v_jour, s=28, color=cf[fen], marker="^")
     ax[2].scatter(g_.lat, g_.biais_t_nuit, s=28, color=cf[fen], marker="v"); ax[2].scatter(g_.lat, g_.biais_t_jour, s=28, color=cf[fen], marker="^")
 mx = max(T.v_obs.max(), T.v_wrf.max()) + 0.5; ax[0].plot([0, mx], [0, mx], color="0.5", lw=0.8)
-ax[0].set(xlabel="vent moyen station (m/s)", ylabel="vent moyen WRF (m/s)", title="Vent à 10 m : chaque point = une station, une fenêtre")
+ax[0].set(xlabel="mean station wind (m/s)", ylabel="mean WRF wind (m/s)", title="10 m wind: each point = one station, one window")
 ax[0].legend(frameon=False, fontsize=8)
-for a, t in ((ax[1], "biais de vent WRF − station (m/s)"), (ax[2], "biais de température à 2 m WRF − station (°C)")):
-    a.axhline(0, color="0.5", lw=0.8); a.set(xlabel="latitude de la station (°N)", ylabel=t)
+for a, t in ((ax[1], "wind bias WRF − station (m/s)"), (ax[2], "2 m temperature bias WRF − station (°C)")):
+    a.axhline(0, color="0.5", lw=0.8); a.set(xlabel="station latitude (°N)", ylabel=t)
     a.axvline(12.13, color="0.7", ls=":", lw=1); a.text(12.2, a.get_ylim()[1], "N'Djamena", fontsize=8, color="0.4", va="top")
-ax[1].set_title("▼ nuit (18–06 UTC)   ▲ jour"); ax[2].set_title("▼ nuit (18–06 UTC)   ▲ jour")
+ax[1].set_title("▼ night (18–06 UTC)   ▲ day"); ax[2].set_title("▼ night (18–06 UTC)   ▲ day")
 for a in ax: a.spines[["top", "right"]].set_visible(False)
 out = B / "synthese/fig_eval_meteo_stations.png"; fig.tight_layout(); fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

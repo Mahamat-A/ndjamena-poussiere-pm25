@@ -1,79 +1,82 @@
-# Poussière désertique dans le PM2.5 de N'Djamena (Tchad) : observations et WRF-Chem
+# Desert dust in N'Djamena (Chad) PM2.5: observations and WRF-Chem
 
-Étude indépendante fondée sur des données publiques. Elle n'a pas été relue par des pairs.
+**Question.** What share of the PM2.5 measured in N'Djamena in the dry season comes from desert dust (Sahara, Bodélé
+Depression), and what share from local pollution (combustion, dust raised in the city)?
 
-**Question.** Quelle part du PM2.5 mesuré à N'Djamena en saison sèche vient de la poussière désertique (Sahara, dépression
-de Bodélé), et quelle part de la pollution locale (combustion, poussière soulevée en ville) ?
+**Report:** [`report/report.md`](report/report.md).
 
-**Rapport :** [`rapport/rapport.md`](rapport/rapport.md).
+## Main results
 
-## Résultats principaux
+- **From observations alone** (US Embassy PM2.5 + airport weather observations, November–March 2020–2025, 649 days):
+  desert dust makes up **between 39 % and 67 %** of PM2.5 in the dry season. The share varies strongly from month to
+  month (lower bound: 7 % in November, 53 % in February).
+- **WRF-Chem** (27/9 km, ERA5, AFWA dust emission) reproduces the mean of a March 2021 window (60 % against 55–80 %
+  observed), but **through compensating errors**: it misses almost all the dust of hazy days and exaggerates the
+  episodes, especially at night. The model is therefore not used to refine the split.
+- **What was corrected:** source distribution driven by an unreliable clay map (the Djourab sand sea emitted 3 to 5
+  times more than Bodélé per unit area), erodibility that does not distinguish the real sources (replaced by weights
+  derived from SEVIRI), negative initial soil moisture, and the PM2.5 definition (geometric cut-off in the model vs
+  aerodynamic cut-off of the BAM-1020, which overestimated the desert share by a factor of 1.3 to 2.2).
+- **What was ruled out by a test:** circulation drift (winds nudged towards ERA5 change nothing), plume position for
+  hazy days, deposition, optics.
+- **What remains:** no dust at the domain boundaries, missing sources in eastern Chad, night peaks, absolute level
+  uncertain by a factor of 1.75 (MODIS vs CAMS), a single measurement station.
 
-- **Par les seules observations** (PM2.5 de l'ambassade des États-Unis + observations météorologiques de l'aéroport,
-  novembre–mars 2020–2025, 649 jours) : la poussière désertique fait **entre 39 % et 67 %** du PM2.5 en saison sèche.
-  La part varie beaucoup d'un mois à l'autre (borne basse : 7 % en novembre, 53 % en février).
-- **WRF-Chem** (27/9 km, ERA5, émission de poussière AFWA) retrouve la moyenne d'une fenêtre de mars 2021 (60 % pour
-  55–80 % observés), mais **par compensation** : il manque presque toute la poussière des jours de brume et il exagère
-  les épisodes, surtout la nuit. Le modèle ne sert donc pas à préciser le partage.
-- **Ce qui a été corrigé :** répartition des sources pilotée par une carte d'argile peu fiable (l'erg du Djourab émettait
-  3 à 5 fois plus que Bodélé par unité de surface), érodabilité qui ne distingue pas les vraies sources (remplacée par des poids tirés de SEVIRI),
-  humidité du sol initiale négative, et définition du PM2.5 (coupure géométrique du modèle contre coupure aérodynamique du
-  BAM-1020, qui surestimait la part désertique d'un facteur 1,3 à 2,2).
-- **Ce qui a été écarté par un test :** la dérive de la circulation (le vent rappelé vers ERA5 ne change rien), le
-  placement du panache pour les jours de brume, le dépôt, l'optique.
-- **Ce qui reste :** pas de poussière aux bords du domaine, sources de l'est du Tchad absentes, pics de nuit, niveau
-  absolu incertain d'un facteur 1,75 (MODIS contre CAMS), une seule station de mesure.
+![Desert share: observations vs model](figures/fig_fourchette_finale.png)
 
-![Part désertique : observations contre modèle](figures/fig_fourchette_finale.png)
+## Contents
 
-## Contenu
-
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `rapport/` | rapport (`rapport.md`) |
-| `figures/` | figures citées dans le rapport |
-| `synthese/` | résultats chiffrés (`.txt`, `.csv`, `.md`) écrits par les scripts ; `fiches/` : critères de chaque simulation |
-| `scripts/` | scripts Python et shell : données, chaîne WRF-Chem, critères, diagnostics, figures ; `mesures/` : série de l'ambassade et CAMS |
-| `donnees/` | série PM2.5 de l'ambassade (`ambassade_pm25_finale.csv`), METAR de l'aéroport, extraits NOAA ISD, CAMS EAC4 (point de N'Djamena et domaine), dates des fenêtres |
-| `wrf/` | namelists de la simulation finale (avec et sans vent rappelé vers ERA5) et la ligne modifiée de WRF-Chem (`beta_sans_argile.patch`, `LISEZMOI_BETA.txt`) |
+| `report/` | report (`report.md`) |
+| `figures/` | figures cited in the report |
+| `synthese/` | numerical results (`.txt`, `.csv`, `.md`) written by the scripts; `fiches/`: criteria of each simulation |
+| `scripts/` | Python and shell scripts: data, WRF-Chem chain, criteria, diagnostics, figures; `mesures/`: embassy series and CAMS |
+| `donnees/` | embassy PM2.5 series (`ambassade_pm25_finale.csv`), airport METAR, NOAA ISD extracts, CAMS EAC4 (N'Djamena point and domain), window dates |
+| `wrf/` | namelists of the final simulation (with and without winds nudged towards ERA5) and the modified line of WRF-Chem (`beta_sans_argile.patch`, `README_BETA.txt`) |
 
-Les sorties de WRF-Chem (plusieurs dizaines de Go par fenêtre), les fichiers ERA5, les images SEVIRI et MODIS et
-l'inventaire DACCIWA2 ne sont pas déposés : les scripts qui les produisent ou les téléchargent le sont.
+**Language.** The report, this README, the figures and the citation file are in English. Folder and file names, code
+comments and the raw result files written by the scripts (`synthese/`) are in French: `donnees` = data,
+`synthese` = results, `fenêtre` = window, `poussière` = dust, `borne basse / haute` = lower / upper bound.
 
-## Reproduire
+The WRF-Chem outputs (several tens of GB per window), the ERA5 files, the SEVIRI and MODIS images and the DACCIWA2
+inventory are not deposited; the scripts that produce or download them are.
 
-Python 3.12 (numpy, pandas, scipy, netCDF4, matplotlib, rasterio) ; WRF 4.7.1 / WRF-Chem 4.7.1 et WPS. Les scripts
-attendent l'arborescence de travail d'origine (`donnees/`, `synthese/`, `runs_v2/`, `runs_v3/`, `tests/` au même niveau
-que `scripts/`).
+## Reproducing
 
-1. **Mesures :** `scripts/mesures/fusion_airnow.py`, `fusion_finale.py` (série de l'ambassade), `analyse_finale.py`,
-   `comparer_cams.py` ; METAR et ISD : `metar_wrf.py`.
-2. **Part désertique observée :** `part_desertique_observee.py` (borne basse), `borne_haute_observee.py` (borne haute).
-3. **Observations satellitaires :** `modis_gibs.py`, `gradient_observe.py`, `seviri_frequence.py`.
-4. **Carte des sources SEVIRI :** `seviri_carte_telecharger.py`, `construire_carte_seviri_B.py`,
+Python 3.12 (numpy, pandas, scipy, netCDF4, matplotlib, rasterio); WRF 4.7.1 / WRF-Chem 4.7.1 and WPS. The scripts
+expect the original working layout (`donnees/`, `synthese/`, `runs_v2/`, `runs_v3/`, `tests/` at the same level as
+`scripts/`).
+
+1. **Measurements:** `scripts/mesures/fusion_airnow.py`, `fusion_finale.py` (embassy series), `analyse_finale.py`,
+   `comparer_cams.py`; METAR and ISD: `metar_wrf.py`.
+2. **Observed desert share:** `part_desertique_observee.py` (lower bound), `borne_haute_observee.py` (upper bound).
+3. **Satellite observations:** `modis_gibs.py`, `gradient_observe.py`, `seviri_frequence.py`.
+4. **SEVIRI source map:** `seviri_carte_telecharger.py`, `construire_carte_seviri_B.py`,
    `controle_carte_hors_ligne.py`, `appliquer_erod_seviri.py`.
-5. **Simulations :** `era5_fenetres.py` (clé Copernicus dans `~/.cdsapirc`), `enchainer_v3.py` (WPS, real, corrections
-   des entrées, WRF-Chem, critères), `calage_alpha.py` (recalage sur MODIS), `enchainer_nudging.py` (vent rappelé vers ERA5).
-6. **Évaluation et diagnostics :** `batterie_evaluation.py`, `critere_periodes.py`, `critere_fourchette.py`,
+5. **Simulations:** `era5_fenetres.py` (Copernicus key in `~/.cdsapirc`), `enchainer_v3.py` (WPS, real, input
+   corrections, WRF-Chem, criteria), `calage_alpha.py` (rescaling on MODIS), `enchainer_nudging.py` (winds nudged
+   towards ERA5).
+6. **Evaluation and diagnostics:** `batterie_evaluation.py`, `critere_periodes.py`, `critere_fourchette.py`,
    `pm25_aerodynamique.py`, `eval_meteo_era5.py`, `eval_meteo_stations.py`, `bilan_nudging.py`, `diag_*.py`.
-7. **Figures :** `figure_fourchette_finale.py` (figure principale), `figure_f2_v3.py` (série de F2).
+7. **Figures:** `figure_fourchette_finale.py` (main figure), `figure_f2_v3.py` (F2 series), `figure_carte_sources.py`
+   (source map), `figure_situation.py` (location map and monthly PM2.5).
 
-Les règles de chaque test ont été écrites avant le calcul ; elles figurent dans l'en-tête du script correspondant.
+The rules of each test were written before the calculation; they are in the header of the corresponding script.
 
 ## Licences
 
-- Code (`scripts/`, `wrf/beta_sans_argile.patch`) : licence MIT (`LICENSE`).
-- Texte, rapport et figures : licence Creative Commons Attribution 4.0 (CC BY 4.0).
-- Données : conditions de chaque producteur. PM2.5 de l'ambassade : programme AirNow (US EPA, Département d'État des
-  États-Unis), via OpenAQ et l'archive AirNow ; données préliminaires, non vérifiées par l'EPA. NOAA ISD : domaine
-  public. METAR : Iowa Environmental Mesonet. CAMS EAC4 et ERA5 : contiennent des informations modifiées du Copernicus
-  Atmosphere Monitoring Service et du Copernicus Climate Change Service (2026). MODIS : NASA GIBS. SEVIRI : © EUMETSAT
-  (EUMETView). SoilGrids : ISRIC, CC BY 4.0.
+- Code (`scripts/`, `wrf/beta_sans_argile.patch`): MIT licence (`LICENSE`).
+- Text, report and figures: Creative Commons Attribution 4.0 (CC BY 4.0).
+- Data: terms of each provider. Embassy PM2.5: AirNow programme (US EPA, US Department of State), via OpenAQ and the
+  AirNow archive; preliminary data, not verified by the EPA. NOAA ISD: public domain. METAR: Iowa Environmental
+  Mesonet. CAMS EAC4 and ERA5: contain modified Copernicus Atmosphere Monitoring Service and Copernicus Climate Change
+  Service information (2026). MODIS: NASA GIBS. SEVIRI: © EUMETSAT (EUMETView). SoilGrids: ISRIC, CC BY 4.0.
 
-## Citer
+## Citation
 
-Mahamat Ali Ousmane (2026). *Poussière désertique dans le PM2.5 de N'Djamena (Tchad) : observations et WRF-Chem*
-(version 1.0.0). Voir `CITATION.cff`.
+Mahamat Ali Ousmane (2026). *Desert dust in N'Djamena (Chad) PM2.5: observations and WRF-Chem* (version 1.0.0).
+See `CITATION.cff`.
 
-Auteur : Mahamat Ali Ousmane — ORCID [0009-0009-6013-2834](https://orcid.org/0009-0009-6013-2834) — contact :
+Author: Mahamat Ali Ousmane — ORCID [0009-0009-6013-2834](https://orcid.org/0009-0009-6013-2834) — contact:
 mahamatmoud@gmail.com

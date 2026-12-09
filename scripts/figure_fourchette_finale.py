@@ -22,7 +22,7 @@ def c9(f, fac=1.0):
 fac = float((B / "synthese/alpha_final.txt").read_text().split()[0]) / float((B / "synthese/alpha_essai.txt").read_text().split()[0])
 V2 = {"F1": B / "runs_v2/2020-21_propre/wrf/critere9.md", "F2": B / "runs_v2/2020-21_poussiere/wrf/critere9.md",
       "F3": B / "runs_v2/2021-22_propre/wrf/critere9.md", "F5": B / "tests/2022-23_propre_A300_veg/wrf/critere9.md"}
-NOMS = {"F1": "F1 propre\n06–19/01/2021", "F2": "F2 poussière\n18–31/03/2021", "F3": "F3 propre\n19/12/21–01/01/22", "F5": "F5 propre\n09–22/12/2022"}
+NOMS = {"F1": "F1 clean\n06–19/01/2021", "F2": "F2 dust\n18–31/03/2021", "F3": "F3 clean\n19/12/21–01/01/22", "F5": "F5 clean\n09–22/12/2022"}
 bas = float(re.search(r"\[strict\] part désertique globale \(borne basse\) : (\d+)", (B / "synthese/part_desertique_observee.txt").read_text()).group(1))
 haut = float(re.search(r"\[clair ≥ 10 km, niveau bas = p10\].*?part désertique ≤ (\d+) %", (B / "synthese/borne_haute_observee.txt").read_text(), re.S).group(1))
 
@@ -40,16 +40,16 @@ o3, w3 = c9(B / "runs_v3/2020-21_poussiere/wrf/critere9.md", fac)
 on, wn = c9(B / "runs_v3/2020-21_poussiere/wrf_nudging/critere9.md")
 for w, dx, c, m in ((w3, 0.28, C3, "o"), (wn, 0.44, CN, "s")):
     ax.errorbar(pos["F2"] + dx, w[1], yerr=[[w[1] - w[0]], [w[2] - w[1]]], fmt=m, color=c, ms=7, capsize=4, zorder=3)
-ax.axhline(24, color="#7a9a3a", ls="--", lw=1, zorder=1); ax.text(0.75, 25, "Bamako, janv. 2009 : poussière crustale 24 %", fontsize=7.5, color="#5d7a26", va="bottom", ha="center")
-ax.axhline(100, color="0.7", lw=0.8, zorder=1); ax.text(5.55, 101, "= tout le PM2.5 mesuré", fontsize=7.5, color="0.45", va="bottom", ha="right")
+ax.axhline(24, color="#7a9a3a", ls="--", lw=1, zorder=1); ax.text(0.75, 25, "Bamako, Jan. 2009: crustal dust 24 %", fontsize=7.5, color="#5d7a26", va="bottom", ha="center")
+ax.axhline(100, color="0.7", lw=0.8, zorder=1); ax.text(5.55, 101, "= all measured PM2.5", fontsize=7.5, color="0.45", va="bottom", ha="right")
 h = [plt.Rectangle((0, 0), 1, 1, color=G),
      ax.errorbar([], [], yerr=[], fmt="o", color="#6d6d6d", mfc="white", capsize=4),
      ax.errorbar([], [], yerr=[], fmt="o", color=C3, capsize=4), ax.errorbar([], [], yerr=[], fmt="s", color=CN, capsize=4)]
-ax.legend(h, ["observé, sans modèle (borne basse – borne haute)", "WRF-Chem avant correction (v2)",
-              "WRF-Chem corrigé (v3)", "WRF-Chem corrigé + vent rappelé vers ERA5"], fontsize=8.5, frameon=False, loc="upper left")
-ax.set_xticks([x0] + list(pos.values()), ["saison sèche\nnov.–mars 2020–2025\n(649 jours)"] + [NOMS[k] for k in pos], fontsize=8.5)
-ax.set_ylim(0, 135); ax.set_xlim(-0.6, 5.7); ax.set_ylabel("part désertique du PM2.5 (%)\nmodèle : bas / central / haut (coupure aérodynamique)")
-ax.set_title("Part de la poussière désertique dans le PM2.5 de N'Djamena : observations contre modèle", fontsize=11)
+ax.legend(h, ["observed, without model (lower – upper bound)", "WRF-Chem before correction (v2)",
+              "WRF-Chem corrected (v3)", "WRF-Chem corrected + winds nudged to ERA5"], fontsize=8.5, frameon=False, loc="upper left")
+ax.set_xticks([x0] + list(pos.values()), ["dry season\nNov.–Mar. 2020–2025\n(649 days)"] + [NOMS[k] for k in pos], fontsize=8.5)
+ax.set_ylim(0, 135); ax.set_xlim(-0.6, 5.7); ax.set_ylabel("desert share of PM2.5 (%)\nmodel: low / central / high (aerodynamic cut-off)")
+ax.set_title("Desert dust share of N'Djamena PM2.5: observations vs model", fontsize=11)
 ax.spines[["top", "right"]].set_visible(False)
 out = B / "synthese/fig_fourchette_finale.png"; fig.tight_layout(); fig.savefig(out, dpi=110, bbox_inches="tight"); print(out)
 print("v3 F2", [round(v) for v in w3], "nudging", [round(v) for v in wn], "saison", bas, haut)

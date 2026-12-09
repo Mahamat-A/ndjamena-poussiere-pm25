@@ -73,18 +73,23 @@ txt = "\n".join(L); print(txt); (B / "synthese/part_desertique_observee.txt").wr
 
 fig, ax = plt.subplots(1, 2, figsize=(16, 5.2))
 g = d[(d.index >= "2021-11-01") & (d.index <= "2022-03-31")]
-ax[0].plot(g.index, g.pm, color="#222222", lw=1.2, label="PM2.5 mesuré (journalier)")
-ax[0].plot(g.index, g.local_large, color="#2b6cb0", lw=2, label="niveau local (médiane des jours clairs à ±15 j)")
-ax[0].fill_between(g.index, g.local_large, g.local_large + g.desert_large, color="#d4531a", alpha=0.45, label="poussière désertique (jours de poussière)")
-ax[0].scatter(g.index[g.clair], g.pm[g.clair], s=12, color="#2b6cb0", zorder=3, label="jours clairs")
-ax[0].set(ylabel="µg/m³", title="a) Exemple : saison 2021-22"); ax[0].legend(fontsize=8, frameon=False); ax[0].spines[["top", "right"]].set_visible(False)
+ax[0].plot(g.index, g.pm, color="#222222", lw=1.2, label="measured PM2.5 (daily)")
+ax[0].plot(g.index, g.local_large, color="#2b6cb0", lw=2, label="local level (median of clear days within ±15 d)")
+ax[0].fill_between(g.index, g.local_large, g.local_large + g.desert_large, color="#d4531a", alpha=0.45, label="desert dust (dust days)")
+ax[0].scatter(g.index[g.clair], g.pm[g.clair], s=12, color="#2b6cb0", zorder=3, label="clear days")
+ax[0].set(ylabel="µg/m³", title="a) Example: 2021-22 season"); ax[0].legend(fontsize=8, frameon=False); ax[0].spines[["top", "right"]].set_visible(False)
+def en(s):   # textes de la figure en anglais
+    for a_, b_ in (("lac Tchad", "Lake Chad"), ("Niger oriental", "eastern Niger"), ("propre", "clean"),
+                   ("poussière", "dust"), ("poussiere", "dust"), ("tempête", "dust")):
+        s = s.replace(a_, b_)
+    return s
 noms = list(FEN); x = np.arange(len(noms))
 obs = [100 * d[(d.index >= FEN[n][0]) & (d.index <= FEN[n][1])].desert_large.sum() / d[(d.index >= FEN[n][0]) & (d.index <= FEN[n][1])].pm.sum() for n in noms]
-ax[1].bar(x - 0.2, obs, 0.35, color="#222222", label="observé (borne basse)")
+ax[1].bar(x - 0.2, obs, 0.35, color="#222222", label="observed (lower bound)")
 ax[1].errorbar(x + 0.2, [WRF_AERO[n][1] for n in noms], yerr=[[WRF_AERO[n][1] - WRF_AERO[n][0] for n in noms], [WRF_AERO[n][2] - WRF_AERO[n][1] for n in noms]],
-               fmt="o", color="#d4531a", ms=8, capsize=6, label="WRF (PM2.5 aérodynamique, bas–haut)")
-ax[1].axhline(24, color="#7b9e3a", ls="--", lw=1.2); ax[1].text(3.4, 26, "Bamako janv. 2009 : 24 %", ha="right", fontsize=8, color="#7b9e3a")
-ax[1].set_xticks(x, [n.replace(" 20", "\n20") for n in noms], fontsize=8.5); ax[1].set(ylabel="part désertique du PM2.5 (%)", title="b) Observé (sans modèle) contre WRF, par fenêtre")
+               fmt="o", color="#d4531a", ms=8, capsize=6, label="WRF v2 (aerodynamic PM2.5, low–high)")
+ax[1].axhline(24, color="#7b9e3a", ls="--", lw=1.2); ax[1].text(3.4, 26, "Bamako Jan. 2009: 24 %", ha="right", fontsize=8, color="#7b9e3a")
+ax[1].set_xticks(x, [en(n).replace(" 20", "\n20") for n in noms], fontsize=8.5); ax[1].set(ylabel="desert share of PM2.5 (%)", title="b) Observed (no model) vs WRF v2, by window")
 ax[1].legend(fontsize=8, frameon=False); ax[1].spines[["top", "right"]].set_visible(False)
-fig.suptitle("Part désertique du PM2.5 à N'Djamena : estimation par les seules observations (BAM + METAR)", fontsize=11.5)
+fig.suptitle("Desert share of N'Djamena PM2.5: estimate from observations alone (BAM + METAR)", fontsize=11.5)
 out = B / "synthese/fig_part_desertique_observee.png"; fig.tight_layout(); fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

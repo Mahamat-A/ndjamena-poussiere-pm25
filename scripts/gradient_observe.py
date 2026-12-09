@@ -80,22 +80,27 @@ print(v.round(1).to_string(index=False))
 # figure
 K, OR, BL, GR = "#222222", "#c0622b", "#3a6ea5", "#8a8a8a"
 plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False})
+def en(s):   # textes de la figure en anglais
+    for a_, b_ in (("lac Tchad", "Lake Chad"), ("Niger oriental", "eastern Niger"), ("propre", "clean"),
+                   ("poussière", "dust"), ("poussiere", "dust"), ("tempête", "dust")):
+        s = s.replace(a_, b_)
+    return s
 fig, ax = plt.subplots(1, 3, figsize=(18, 4.8), gridspec_kw={"width_ratios": [1.5, 1.3, 1.2]})
 a = ax[0]; x = np.arange(len(t)); w = 0.26
 for k, (axn, c) in enumerate(zip(AXES, [K, BL, GR])):
-    a.bar(x + (k - 1) * w, t[f"baisse_{axn}"], w, color=c, label=f"Bodélé → {axn}")
+    a.bar(x + (k - 1) * w, t[f"baisse_{axn}"], w, color=c, label=f"Bodélé → {en(axn)}")
 a.axhline(1, color=GR, lw=0.8, ls="--"); a.set_yscale("log")
-a.set_xticks(x); a.set_xticklabels([n.replace("_", "\n") for n in t.index], fontsize=8)
-a.set(ylabel="AOD à Bodélé / AOD à l'arrivée (MODIS)", title="a) Baisse observée de l'épaisseur optique,\nselon la direction (plus haut = plus forte baisse)")
+a.set_xticks(x); a.set_xticklabels([en(n).replace("_", "\n") for n in t.index], fontsize=7)
+a.set(ylabel="AOD at Bodélé / AOD at arrival (MODIS)", title="a) Observed decrease of optical depth,\nby direction (higher = stronger decrease)")
 a.legend(frameon=False, fontsize=8)
 a = ax[1]
 for reg, ls in [("propre", "-"), ("tempête", "--")]:
     for axn, c in zip(AXES, [K, BL, GR]):
         ps = [profils[(n, axn)] for n in t.index if t.loc[n, "regime"] == reg]
         km = ps[0][0]; moy = np.nanmean([p[1] for p in ps], axis=0)
-        a.plot(km, moy, ls, color=c, lw=1.6, label=f"{axn}, {reg}")
-a.set(xlabel="distance depuis Bodélé (km)", ylabel="AOD MODIS moyenne", ylim=(0, None),
-      title="b) Profils moyens le long des trois axes\n(trait plein : saison propre ; tirets : tempête)")
+        a.plot(km, moy, ls, color=c, lw=1.6, label=f"{en(axn)}, {en(reg)}")
+a.set(xlabel="distance from Bodélé (km)", ylabel="mean MODIS AOD", ylim=(0, None),
+      title="b) Mean profiles along the three axes\n(solid: clean season; dashed: storm)")
 a.legend(frameon=False, fontsize=7.5, ncol=2)
 a = ax[2]
 for st, c in [("faya", OR), ("ndjamena", K)]:
@@ -104,9 +109,9 @@ for st, c in [("faya", OR), ("ndjamena", K)]:
         ds = [lire_isd(RAC / f"donnees/isd/isd_{st}_{n}.csv") for n in noms]
         d = pd.concat([x for x in ds if not x.empty])
         gq = d.groupby(d.t.dt.hour).vit.mean()
-        a.plot(gq.index, gq.values, ls, marker="o", ms=3, color=c, label=f"{'Faya-Largeau' if st == 'faya' else 'N’Djamena'}, {reg}")
-a.set(xlabel="heure locale", ylabel="vent à 10 m (m/s, moyenne)", xticks=range(0, 24, 3),
-      title="c) Cycle diurne du vent observé (NOAA ISD)\n(maximum du matin = jet de basse couche qui redescend)")
+        a.plot(gq.index, gq.values, ls, marker="o", ms=3, color=c, label=f"{'Faya-Largeau' if st == 'faya' else 'N’Djamena'}, {en(reg)}")
+a.set(xlabel="local time", ylabel="10 m wind (m/s, mean)", xticks=range(0, 24, 3),
+      title="c) Diurnal cycle of observed wind (NOAA ISD)\n(morning maximum = low-level jet mixing down)")
 a.legend(frameon=False, fontsize=7.5)
-fig.suptitle("Gradient réel Bodélé → N'Djamena, observations seules : MODIS Deep Blue (10 fenêtres) et vent NOAA ISD", y=1.03, fontsize=11.5)
+fig.suptitle("Observed Bodélé → N'Djamena gradient, observations only: MODIS Deep Blue (10 windows) and NOAA ISD wind", y=1.03, fontsize=11.5)
 fig.savefig(OUT / "fig_gradient_observe.png", dpi=115, bbox_inches="tight"); print(OUT / "fig_gradient_observe.png")

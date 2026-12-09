@@ -116,17 +116,18 @@ L.append(f"| M4 début de l'épisode du 24/03 : WRF − BAM (h) | {a['M4']:+.0f}
 L += ["", f"**Verdict : {verdict}.** Quel que soit le verdict, aucune autre simulation (règle du 09/12)."]
 txt = "\n".join(L); print(txt); (B / "synthese/bilan_nudging.md").write_text(txt + "\n")
 
+EN = {"v3 sans nudging": "v3 without nudging", "v3 avec nudging": "v3 with nudging", "RÉUSSI": "SUCCESS", "PARTIEL": "PARTIAL", "ÉCHEC": "FAILURE"}   # textes de la figure en anglais
 fig, ax = plt.subplots(2, 1, figsize=(12, 7), sharex=True)
 o = b["o"]
-ax[0].plot(h.loc["2021-03-18":"2021-04-01"].index, h.loc["2021-03-18":"2021-04-01"], color="0.55", lw=1, label="BAM (PM2.5 total mesuré)")
+ax[0].plot(h.loc["2021-03-18":"2021-04-01"].index, h.loc["2021-03-18":"2021-04-01"], color="0.55", lw=1, label="BAM (total measured PM2.5)")
 for (nom, s), c in zip(series.items(), ("#d08c2a", "#1f5fa8")):
-    s = s.loc["2021-03-18":"2021-04-01"]; ax[0].plot(s.index, s, color=c, lw=1.4, label=f"WRF {nom} (poussière PM2.5, α_final)")
-ax[0].set_ylabel("µg/m³ (horaire)"); ax[0].legend(fontsize=8, loc="upper left", frameon=False)
-ax[0].set_title(f"F2 (mars 2021), N'Djamena : test du vent rappelé vers ERA5 — verdict {verdict}")
+    s = s.loc["2021-03-18":"2021-04-01"]; ax[0].plot(s.index, s, color=c, lw=1.4, label=f"WRF {EN[nom]} (dust PM2.5, final α)")
+ax[0].set_ylabel("µg/m³ (hourly)"); ax[0].legend(fontsize=8, loc="upper left", frameon=False)
+ax[0].set_title(f"F2 (March 2021), N'Djamena: winds nudged towards ERA5 — verdict {EN[verdict]}")
 X = lambda d: pd.to_datetime(d.index).tz_localize("UTC") + pd.Timedelta(hours=12)
-ax[1].fill_between(X(obs), obs.bas, obs.haut, color="0.85", step="mid", label="fourchette désertique observée")
+ax[1].fill_between(X(obs), obs.bas, obs.haut, color="0.85", step="mid", label="observed desert range")
 for (nom, r_), c, dx in zip(res.items(), ("#d08c2a", "#1f5fa8"), (-3, 3)):
-    ax[1].plot(X(r_["o"]) + pd.Timedelta(hours=dx), r_["o"].wrf, "o", color=c, ms=6, label=nom)
-ax[1].set_ylabel("moyenne journalière (µg/m³)"); ax[1].legend(fontsize=8, loc="upper left", frameon=False)
+    ax[1].plot(X(r_["o"]) + pd.Timedelta(hours=dx), r_["o"].wrf, "o", color=c, ms=6, label=EN[nom])
+ax[1].set_ylabel("daily mean (µg/m³)"); ax[1].legend(fontsize=8, loc="upper left", frameon=False)
 for a_ in ax: a_.spines[["top", "right"]].set_visible(False)
 out = B / "synthese/fig_bilan_nudging.png"; fig.tight_layout(); fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

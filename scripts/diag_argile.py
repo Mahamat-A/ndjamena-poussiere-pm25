@@ -58,19 +58,19 @@ txt = "\n".join(L); print(txt); (B / "synthese/diag_argile.txt").write_text(txt 
 
 ext = (13, 25, 12, 21)
 fig, ax = plt.subplots(1, 3, figsize=(17, 5.2))
-for k, (c, tit) in enumerate(((cw, "a) Argile de WRF (clayfrac_5m)"), (cs, "b) Argile SoilGrids 2.0 (0–5 cm), sur la grille WRF"))):
+for k, (c, tit) in enumerate(((cw, "a) WRF clay (clayfrac_5m)"), (cs, "b) SoilGrids 2.0 clay (0–5 cm), on the WRF grid"))):
     pc = ax[k].pcolormesh(lo, la, np.where(terre, c, np.nan), cmap="Oranges", vmin=0, vmax=0.4, shading="auto")
     ax[k].contour(lo, la, np.where(terre, c, np.nan), [0.2], colors="k", linewidths=1)
     ax[k].set(xlim=ext[:2], ylim=ext[2:], title=tit, xlabel="longitude", ylabel="latitude")
     for z, (p, q, r_, t) in REG.items():
         ax[k].add_patch(plt.Rectangle((r_, p), t - r_, q - p, fill=False, ec="0.25", lw=0.9, ls="--"))
         ax[k].text(r_ + 0.1, q - 0.45, z, fontsize=7.5)
-fig.colorbar(pc, ax=ax[:2], shrink=0.85, label="fraction d'argile (trait noir : 0,20 = plafond de β)")
+fig.colorbar(pc, ax=ax[:2], shrink=0.85, label="clay fraction (black line: 0.20 = cap of β)")
 x = np.linspace(0, 0.4, 200); ax[2].semilogy(x, beta(x), color="#d4531a", lw=2)
 for z, mk in zip(REG, "osD^v"):
     w, g, *_ = res[z]
     ax[2].plot(w, beta(w), mk, color="#d4531a", ms=8, label=f"{z} (WRF)"); ax[2].plot(g, beta(g), mk, mfc="none", color="#2b6cb0", ms=8, label=f"{z} (SoilGrids)")
-ax[2].set(title="c) β d'AFWA = 10^(13,6·argile − 6), plafonné", xlabel="fraction d'argile (médiane de la région)", ylabel="β (efficacité de la projection de sable)")
+ax[2].set(title="c) AFWA β = 10^(13.6·clay − 6), capped", xlabel="clay fraction (regional median)", ylabel="β (sandblasting efficiency)")
 ax[2].legend(fontsize=7, frameon=False, ncol=2); ax[2].spines[["top", "right"]].set_visible(False)
-fig.suptitle("Diagnostic (c) : l'argile qui commande l'émission d'AFWA — WRF contre une base de sols indépendante", fontsize=11.5)
+fig.suptitle("Diagnostic (c): the clay that drives AFWA emission — WRF vs an independent soil database", fontsize=11.5)
 out = B / "synthese/fig_diag_argile.png"; fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

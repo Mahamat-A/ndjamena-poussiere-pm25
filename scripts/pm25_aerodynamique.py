@@ -42,16 +42,21 @@ for nom, (run, tag, deb, fin) in RUNS.items():
 txt = "PM2.5 poussière WRF à coupure aérodynamique (part de la classe 1 : bas 0,57 / central 0,72 / haut 0,97 ; classe 2 exclue)" + "\n".join(L)
 print(txt); (B / "synthese/pm25_aerodynamique.txt").write_text(txt + "\n")
 
+def en(s):   # textes de la figure en anglais
+    for a_, b_ in (("lac Tchad", "Lake Chad"), ("Niger oriental", "eastern Niger"), ("propre", "clean"),
+                   ("poussière", "dust"), ("poussiere", "dust"), ("tempête", "dust")):
+        s = s.replace(a_, b_)
+    return s
 fig, ax = plt.subplots(1, 2, figsize=(15, 5))
 noms = list(series); x = np.arange(len(noms))
 for k_, c, dx in (("ancien", "#9a9a9a", -0.3), ("bas", "#f0a35e", -0.1), ("central", "#d4531a", 0.1), ("haut", "#8c2d04", 0.3)):
-    ax[0].bar(x + dx, [series[n][k_].mean() / series[n].obs.mean() for n in noms], 0.2, color=c, label={"ancien": "ancien calcul (2,5 µm géométrique)", "bas": "aérodynamique, bas", "central": "aérodynamique, central", "haut": "aérodynamique, haut"}[k_])
-ax[0].axhline(1, color="k", lw=0.9, ls="--"); ax[0].text(3.45, 1.03, "= mesure totale (critère 5)", ha="right", fontsize=8)
-ax[0].set_xticks(x, [n.replace(" 20", "\n20") for n in noms], fontsize=8.5); ax[0].set(ylabel="PM2.5 poussière WRF / PM2.5 mesuré", title="a) Critère 5 selon la définition du PM2.5")
+    ax[0].bar(x + dx, [series[n][k_].mean() / series[n].obs.mean() for n in noms], 0.2, color=c, label={"ancien": "old calculation (2.5 µm geometric)", "bas": "aerodynamic, low", "central": "aerodynamic, central", "haut": "aerodynamic, high"}[k_])
+ax[0].axhline(1, color="k", lw=0.9, ls="--"); ax[0].text(3.45, 1.03, "= total measured (criterion 5)", ha="right", fontsize=8)
+ax[0].set_xticks(x, [en(n).replace(" 20", "\n20") for n in noms], fontsize=8.5); ax[0].set(ylabel="WRF dust PM2.5 / measured PM2.5", title="a) Criterion 5 depending on the PM2.5 definition")
 ax[0].legend(fontsize=8, frameon=False); ax[0].spines[["top", "right"]].set_visible(False)
 m = series["F3 propre 2021-22"].resample("D").mean()
-ax[1].plot(m.index, m.obs, "k-o", ms=4, label="mesuré (BAM, total)"); ax[1].plot(m.index, m.ancien, color="#9a9a9a", lw=2, label="WRF, ancien calcul")
-ax[1].fill_between(m.index, m.bas, m.haut, color="#d4531a", alpha=0.3, label="WRF, aérodynamique (bas–haut)"); ax[1].plot(m.index, m.central, color="#d4531a", lw=2)
-ax[1].set(ylabel="PM2.5 journalier (µg/m³)", title="b) F3 (2021-22 propre), jour par jour"); ax[1].legend(fontsize=8, frameon=False); ax[1].spines[["top", "right"]].set_visible(False)
-fig.suptitle("PM2.5 poussière de WRF mesuré comme le BAM (coupure à 2,5 µm aérodynamique)", fontsize=11.5)
+ax[1].plot(m.index, m.obs, "k-o", ms=4, label="measured (BAM, total)"); ax[1].plot(m.index, m.ancien, color="#9a9a9a", lw=2, label="WRF, old calculation")
+ax[1].fill_between(m.index, m.bas, m.haut, color="#d4531a", alpha=0.3, label="WRF, aerodynamic (low–high)"); ax[1].plot(m.index, m.central, color="#d4531a", lw=2)
+ax[1].set(ylabel="daily PM2.5 (µg/m³)", title="b) F3 (2021-22 clean), day by day"); ax[1].legend(fontsize=8, frameon=False); ax[1].spines[["top", "right"]].set_visible(False)
+fig.suptitle("WRF dust PM2.5 measured like the BAM (2.5 µm aerodynamic cut-off)", fontsize=11.5)
 out = B / "synthese/fig_pm25_aerodynamique.png"; fig.tight_layout(); fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

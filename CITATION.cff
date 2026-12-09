@@ -1,25 +1,25 @@
 cff-version: 1.2.0
-message: "Pour citer ce travail, merci d'utiliser les informations ci-dessous."
-title: "Poussière désertique dans le PM2.5 de N'Djamena (Tchad) : observations et WRF-Chem"
+message: "If you use this work, please cite it using the information below."
+title: "Desert dust in N'Djamena (Chad) PM2.5: observations and WRF-Chem"
 type: software
 authors:
   - family-names: "Mahamat"
     given-names: "Ali Ousmane"
     orcid: "https://orcid.org/0009-0009-6013-2834"
 version: "1.0.0"
-date-released: "2026-12-10"
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/Mahamat-A/ndjamena-poussiere-pm25"
 keywords:
-  - poussière désertique
+  - desert dust
   - PM2.5
   - N'Djamena
-  - Tchad
+  - Chad
   - WRF-Chem
   - Bodélé
-  - qualité de l'air
+  - air quality
 abstract: >-
-  Étude indépendante de la part de la poussière désertique dans le PM2.5 mesuré à N'Djamena (station de l'ambassade
-  des États-Unis, 2020–2025). Par les seules observations, la poussière désertique fait 39 à 67 % du PM2.5 en saison
-  sèche. WRF-Chem retrouve la moyenne par compensation (fond de brume absent, épisodes trop forts) ; les causes testées
-  et restantes sont documentées. Données publiques ; pas de relecture par des pairs.
+  Study of the share of desert dust in the PM2.5 measured in N'Djamena (US Embassy monitor, 2020–2025).
+  From observations alone, desert dust makes up 39 to 67 % of PM2.5 in the dry season. WRF-Chem reproduces the mean
+  through compensating errors (missing haze background, episodes too strong); the causes tested and those remaining
+  are documented. Public data.
