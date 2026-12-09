@@ -1,0 +1,27 @@
+Comparaison hors ligne des schémas d'émission (météo WRF existante, toutes les 3 h). Émission moyenne par m² sur 14 jours.
+Critères fixés d'avance : Bodélé ≥ Djourab ET Bodélé ≥ 2 × bande du trajet.
+
+F1 propre 2020-21  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.30      1.13      2.84              non / non
+  AFWA β de l'article (LeGrand 2019)     6.25      1.57      2.71              OUI / non
+  v3 : β article + EROD SEVIRI        84.16      2.37      6.79              OUI / OUI
+  WRF réel (TOT_EDUST)                 0.30      1.10      2.76              non / non
+F2 poussière 2020-21  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.21      1.07      2.94              non / non
+  AFWA β de l'article (LeGrand 2019)     4.99      1.74      3.55              OUI / non
+  v3 : β article + EROD SEVIRI        66.42      2.37      7.65              OUI / OUI
+  WRF réel (TOT_EDUST)                 0.21      1.07      2.94              non / non
+F3 propre 2021-22  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.20      0.93      2.53              non / non
+  AFWA β de l'article (LeGrand 2019)     5.08      1.44      3.01              OUI / non
+  v3 : β article + EROD SEVIRI        67.54      2.00      6.34              OUI / OUI
+  WRF réel (TOT_EDUST)                 0.21      0.88      2.40              non / non
+F5 propre 2022-23  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.34      1.34      3.43              non / non
+  AFWA β de l'article (LeGrand 2019)     6.49      1.77      2.72              OUI / non
+  v3 : β article + EROD SEVIRI        84.91      2.57      7.26              OUI / OUI
+  WRF réel (TOT_EDUST)                 0.36      1.26      3.22              non / non

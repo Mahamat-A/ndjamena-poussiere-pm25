@@ -1,0 +1,30 @@
+Rapports Bodélé / région. SEVIRI = fréquence de poussière dense (%, toutes les 3 h) ; EROD = médiane ; schémas = émission par m² hors ligne.
+EROD seule : Bod/Djourab 1.89  Bod/bande 1.16  Bod/Kanem 1.37
+
+F1 propre 2020-21 (111 images) — SEVIRI fréquence % : Bodélé 9.8, Djourab 1.0, bande du trajet 0.7, Kanem 1.9
+  SEVIRI (observé)               Bod/Djou  10.06  Bod/bande  14.85  Bod/Kanem   5.25
+  WRF réel (TOT_EDUST)           Bod/Djou   0.30  Bod/bande   1.10  Bod/Kanem   2.76
+  AFWA argile uniforme 0,10      Bod/Djou   3.27  Bod/bande   1.55  Bod/Kanem   2.87
+  AFWA argile uniforme 0,20      Bod/Djou   2.71  Bod/bande   1.46  Bod/Kanem   2.73
+  GOCART                         Bod/Djou   2.36  Bod/bande   1.35  Bod/Kanem   2.08
+
+F2 poussière 2020-21 (112 images) — SEVIRI fréquence % : Bodélé 8.6, Djourab 2.0, bande du trajet 7.0, Kanem 7.1
+  SEVIRI (observé)               Bod/Djou   4.25  Bod/bande   1.23  Bod/Kanem   1.21
+  WRF réel (TOT_EDUST)           Bod/Djou   0.21  Bod/bande   1.07  Bod/Kanem   2.94
+  AFWA argile uniforme 0,10      Bod/Djou   2.41  Bod/bande   1.65  Bod/Kanem   3.50
+  AFWA argile uniforme 0,20      Bod/Djou   1.95  Bod/bande   1.56  Bod/Kanem   3.18
+  GOCART                         Bod/Djou   2.25  Bod/bande   1.44  Bod/Kanem   2.47
+
+F3 propre 2021-22 (111 images) — SEVIRI fréquence % : Bodélé 4.8, Djourab 0.8, bande du trajet 0.7, Kanem 0.4
+  SEVIRI (observé)               Bod/Djou   6.35  Bod/bande   6.79  Bod/Kanem  10.83
+  WRF réel (TOT_EDUST)           Bod/Djou   0.21  Bod/bande   0.88  Bod/Kanem   2.40
+  AFWA argile uniforme 0,10      Bod/Djou   2.62  Bod/bande   1.40  Bod/Kanem   3.07
+  AFWA argile uniforme 0,20      Bod/Djou   2.15  Bod/bande   1.33  Bod/Kanem   2.89
+  GOCART                         Bod/Djou   1.95  Bod/bande   1.24  Bod/Kanem   2.19
+
+F5 propre 2022-23 (112 images) — SEVIRI fréquence % : Bodélé 5.8, Djourab 0.7, bande du trajet 0.1, Kanem 0.4
+  SEVIRI (observé)               Bod/Djou   8.02  Bod/bande  39.97  Bod/Kanem  14.77
+  WRF réel (TOT_EDUST)           Bod/Djou   0.36  Bod/bande   1.26  Bod/Kanem   3.22
+  AFWA argile uniforme 0,10      Bod/Djou   3.52  Bod/bande   1.71  Bod/Kanem   2.94
+  AFWA argile uniforme 0,20      Bod/Djou   2.92  Bod/bande   1.63  Bod/Kanem   2.83
+  GOCART                         Bod/Djou   2.43  Bod/bande   1.55  Bod/Kanem   2.30

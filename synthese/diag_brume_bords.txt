@@ -1,0 +1,39 @@
+Jours de brume de F2 : la poussière manquante peut-elle venir des bords du domaine ? (CAMS EAC4 + trajectoires ERA5, sans simulation)
+WRF v3 ramené à α_final (×0.651). d01 : 3.6–24.9 N, 3.8–28.2 E.
+
+1) N'Djamena, moyennes journalières
+              BAM  pous_obs_bas  pous_obs_haut  cams_aod_pous  cams_pm25  wrf_aod_pous
+t                                                                                     
+2021-03-18  181.0          91.0          139.0           0.60      132.0          0.31
+2021-03-19  158.0           0.0          116.0           0.41       91.0          0.04
+2021-03-20  134.0          40.0           92.0           0.23       59.0          0.02
+2021-03-21  114.0           0.0           72.0           0.26       52.0          0.04
+2021-03-22  117.0          25.0           75.0           0.21       42.0          0.05
+2021-03-23   83.0           0.0           40.0           0.20       43.0          0.05
+2021-03-24  401.0         332.0          358.0           0.53      116.0          1.34
+2021-03-25  323.0         208.0          280.0           0.96      266.0          2.72
+2021-03-26  242.0         166.0          200.0           0.73      216.0          3.07
+2021-03-29  322.0         256.0          279.0           0.76      188.0          1.54
+2021-03-30  363.0         246.0          320.0           0.62      178.0          1.99
+2021-03-31  157.0          64.0          114.0           0.35      112.0          1.29
+
+   brume 18–23/03 : AOD poussière CAMS 0.32 | WRF 0.09 (rapport WRF/CAMS 0.27) ; PM2.5 CAMS 70 | BAM 131 | poussière observée 26–89 µg/m³
+   épisodes 24–30/03 : AOD poussière CAMS 0.72 | WRF 2.13 (rapport WRF/CAMS 2.96) ; PM2.5 CAMS 193 | BAM 330 | poussière observée 242–287 µg/m³
+
+2) Rétrotrajectoires ERA5 depuis N'Djamena (toutes les 3 h ; remontée possible jusqu'au 15/03 00 UTC)
+   925 hPa, brume 18–23/03 : 40/48 trajectoires sortent du d01 ; durée médiane avant la sortie 77 h ; AOD poussière CAMS au point de sortie 0.19
+   925 hPa, épisodes 24–30/03 : 56/56 trajectoires sortent du d01 ; durée médiane avant la sortie 41 h ; AOD poussière CAMS au point de sortie 0.15
+      18/03 : 5/8 sortent (en 63–71 h) ; sorties vers 21 N 28 E, 25 N 25 E, 25 N 23 E
+      19/03 : 4/8 sortent (en 68–85 h) ; sorties vers 23 N 28 E, 25 N 25 E, 4 N 6 E
+      20/03 : 7/8 sortent (en 86–104 h) ; sorties vers 25 N 25 E, 25 N 28 E, 4 N 18 E
+      21/03 : 8/8 sortent (en 62–82 h) ; sorties vers 21 N 28 E, 19 N 28 E, 18 N 28 E
+      22/03 : 8/8 sortent (en 65–114 h) ; sorties vers 18 N 28 E, 19 N 28 E, 23 N 28 E
+      23/03 : 8/8 sortent (en 56–98 h) ; sorties vers 4 N 5 E, 19 N 28 E, 4 N 4 E
+   850 hPa, brume 18–23/03 : 17/48 trajectoires sortent du d01 ; durée médiane avant la sortie 61 h ; AOD poussière CAMS au point de sortie 0.21
+   850 hPa, épisodes 24–30/03 : 55/56 trajectoires sortent du d01 ; durée médiane avant la sortie 64 h ; AOD poussière CAMS au point de sortie 0.28
+      18/03 : aucune ne sort (remontée de 72–93 h restée dans le d01)
+      19/03 : aucune ne sort (remontée de 96–117 h restée dans le d01)
+      20/03 : aucune ne sort (remontée de 120–141 h restée dans le d01)
+      21/03 : 4/8 sortent (en 41–53 h) ; sorties vers 14 N 28 E, 16 N 28 E
+      22/03 : 8/8 sortent (en 44–67 h) ; sorties vers 15 N 28 E, 16 N 28 E
+      23/03 : 5/8 sortent (en 70–86 h) ; sorties vers 16 N 28 E

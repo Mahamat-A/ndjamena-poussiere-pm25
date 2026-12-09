@@ -1,0 +1,11 @@
+--- a/chem/module_gocart_dust_afwa.F	2026-10-14 01:09:03.734999257 +0200
++++ b/chem/module_gocart_dust_afwa.F	2026-12-08 02:04:29.289922301 +0100
+@@ -592,7 +592,7 @@
+         ! would be huge dust producers, which is generally not the case.
+         ! Equation derived from wind-tunnel experiments (see MB95).
+  
+-        beta=10**(13.6*massfrac(1)-6.0)  ! (unitless)
++        beta=10**(0.134*massfrac(1)-6.0)  ! LeGrand 2019 (08/12/2026)
+         IF (beta .gt. betamax) THEN
+           beta=betamax
+         ENDIF

@@ -1,0 +1,35 @@
+Comparaison hors ligne des schémas d'émission (météo WRF existante, toutes les 3 h). Émission moyenne par m² sur 14 jours.
+Critères fixés d'avance : Bodélé ≥ Djourab ET Bodélé ≥ 2 × bande du trajet.
+
+F1 propre 2020-21  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.30      1.13      2.84              non / non
+  AFWA argile uniforme 0,20            2.71      1.46      2.73              OUI / non
+  AFWA argile uniforme 0,10            3.27      1.55      2.87              OUI / non
+  AFWA β de l'article (LeGrand 2019)     6.25      1.57      2.71              OUI / non
+  GOCART                               2.36      1.35      2.08              OUI / non
+  WRF réel (TOT_EDUST)                 0.30      1.10      2.76              non / non
+F2 poussière 2020-21  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.21      1.07      2.94              non / non
+  AFWA argile uniforme 0,20            1.95      1.56      3.18              OUI / non
+  AFWA argile uniforme 0,10            2.41      1.65      3.50              OUI / non
+  AFWA β de l'article (LeGrand 2019)     4.99      1.74      3.55              OUI / non
+  GOCART                               2.25      1.44      2.47              OUI / non
+  WRF réel (TOT_EDUST)                 0.21      1.07      2.94              non / non
+F3 propre 2021-22  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.20      0.93      2.53              non / non
+  AFWA argile uniforme 0,20            2.15      1.33      2.89              OUI / non
+  AFWA argile uniforme 0,10            2.62      1.40      3.07              OUI / non
+  AFWA β de l'article (LeGrand 2019)     5.08      1.44      3.01              OUI / non
+  GOCART                               1.95      1.24      2.19              OUI / non
+  WRF réel (TOT_EDUST)                 0.21      0.88      2.40              non / non
+F5 propre 2022-23  (validation : corrélation spatiale log AFWA hors ligne / WRF réel = 1.00)
+  schéma                           Bod/Djou Bod/bande Bod/Kanem part Bodélé  critères
+  AFWA argile WRF (validation)         0.34      1.34      3.43              non / non
+  AFWA argile uniforme 0,20            2.92      1.63      2.83              OUI / non
+  AFWA argile uniforme 0,10            3.52      1.71      2.94              OUI / non
+  AFWA β de l'article (LeGrand 2019)     6.49      1.77      2.72              OUI / non
+  GOCART                               2.43      1.55      2.30              OUI / non
+  WRF réel (TOT_EDUST)                 0.36      1.26      3.22              non / non

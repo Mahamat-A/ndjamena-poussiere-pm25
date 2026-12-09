@@ -1,0 +1,10 @@
+zone,seviri_toutes_heures_%,seviri_heures_wrf_%,wrf_aod>0.8_%,debut_%,milieu_%,fin_%
+Bodélé,7.1,7.4,33.0,,,
+Kanem,0.0,0.0,17.1,,,
+"N'Djamena ±0,5°",1.4,1.1,23.3,,,
+axe N'Djamena (seviri),,,,32.2,0.0,0.5
+axe N'Djamena (wrf),,,,31.7,23.9,28.1
+axe lac Tchad (seviri),,,,43.9,0.0,0.5
+axe lac Tchad (wrf),,,,33.7,15.6,13.6
+axe Niger oriental (seviri),,,,47.7,0.5,0.0
+axe Niger oriental (wrf),,,,36.8,20.3,16.6

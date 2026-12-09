@@ -1,0 +1,9 @@
+1311 images lues
+d01 : F95 (d01) = 0.0133 ; poids médian sur EROD>0 0.07 ; mailles au plafond (w=1) 267 ; au plancher 5393
+d02 : F95 (d01) = 0.0133 ; poids médian sur EROD>0 0.51 ; mailles au plafond (w=1) 2355 ; au plancher 2875
+   Bodélé   poids médian 1.00 ; EROD médian 0.84 → 0.83
+   Djourab  poids médian 0.05 ; EROD médian 0.45 → 0.02
+   bande    poids médian 1.00 ; EROD médian 0.73 → 0.73
+   Kanem    poids médian 1.00 ; EROD médian 0.62 → 0.59
+   Mourdi   poids médian 0.05 ; EROD médian 0.18 → 0.01
+   Ténéré   poids médian 0.14 ; EROD médian 0.34 → 0.05

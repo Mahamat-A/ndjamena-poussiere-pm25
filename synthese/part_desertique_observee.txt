@@ -1,0 +1,35 @@
+Part désertique du PM2.5 à N'Djamena estimée par les observations seules (borne basse), saison sèche nov.–mars
+jours valides 649 ; clairs 29 ; poussière (strict) 430 ; poussière (large) 430
+
+[strict] part désertique globale (borne basse) : 39 %
+   saison 2020-21 :  39 %  (117 jours, PM2.5 moyen 123)
+   saison 2021-22 :  47 %  (139 jours, PM2.5 moyen 143)
+   saison 2022-23 :  40 %  (143 jours, PM2.5 moyen 129)
+   saison 2023-24 :  39 %  (120 jours, PM2.5 moyen 148)
+   saison 2024-25 :  27 %  (130 jours, PM2.5 moyen 106)
+   mois déc  :  29 %  (niveau local médian 96 µg/m³)
+   mois janv :  46 %  (niveau local médian 71 µg/m³)
+   mois fév  :  53 %  (niveau local médian 69 µg/m³)
+   mois mars :  42 %  (niveau local médian 91 µg/m³)
+   mois nov  :   7 %  (niveau local médian 79 µg/m³)
+
+[large] part désertique globale (borne basse) : 39 %
+   saison 2020-21 :  39 %  (117 jours, PM2.5 moyen 123)
+   saison 2021-22 :  47 %  (139 jours, PM2.5 moyen 143)
+   saison 2022-23 :  40 %  (143 jours, PM2.5 moyen 129)
+   saison 2023-24 :  39 %  (120 jours, PM2.5 moyen 148)
+   saison 2024-25 :  27 %  (130 jours, PM2.5 moyen 106)
+   mois déc  :  29 %  (niveau local médian 96 µg/m³)
+   mois janv :  46 %  (niveau local médian 71 µg/m³)
+   mois fév  :  53 %  (niveau local médian 69 µg/m³)
+   mois mars :  42 %  (niveau local médian 91 µg/m³)
+   mois nov  :   7 %  (niveau local médian 79 µg/m³)
+
+Fenêtres WRF : observé (borne basse, strict / large)  —  WRF PM2.5 aérodynamique (bas / central / haut)
+  F1 propre 2020-21      observé ≥  30 % / ≥  30 %   (13 jours, 5 de poussière, 0 clairs)  —  WRF 37 / 46 / 62 %
+  F2 poussière 2020-21   observé ≥  55 % / ≥  55 %   (12 jours, 9 de poussière, 0 clairs)  —  WRF 38 / 48 / 65 %
+  F3 propre 2021-22      observé ≥  25 % / ≥  25 %   (14 jours, 9 de poussière, 0 clairs)  —  WRF 75 / 94 / 127 %
+  F5 propre 2022-23      observé ≥  19 % / ≥  19 %   (13 jours, 8 de poussière, 0 clairs)  —  WRF 35 / 44 / 59 %
+
+Contrôle : pic du soir (19–21 h moins 14–16 h, médiane) jours clairs 94 µg/m³, jours de poussière 93 µg/m³
+Référence extérieure : Bamako, janvier 2009, poussière crustale 24 % du PM2.5 (Doumbia et al. 2023, Atmosphere 14, 684).

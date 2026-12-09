@@ -1,0 +1,19 @@
+BORNE HAUTE de la part désertique (observations seules) — plancher local = variation diurne des jours clairs
+
+[clair ≥ 10 km, niveau bas = p10] 29 jours clairs ; plancher local médian 44 µg/m³ (par mois : 1:45(4), 2:38(8), 3:43(4), 11:46(9), 12:46(4))
+   part désertique ≤ 67 % sur la saison sèche ; F1 ≤ 55 % ; F2 ≤ 80 % ; F3 ≤ 54 % ; F5 ≤ 57 %
+
+[clair ≥ 10 km, niveau bas = min] 29 jours clairs ; plancher local médian 49 µg/m³ (par mois : 1:48(4), 2:45(8), 3:49(4), 11:55(9), 12:53(4))
+   part désertique ≤ 62 % sur la saison sèche ; F1 ≤ 52 % ; F2 ≤ 78 % ; F3 ≤ 47 % ; F5 ≤ 51 %
+
+[clair ≥ 8 km, niveau bas = p10] 73 jours clairs ; plancher local médian 39 µg/m³ (par mois : 1:41(7), 2:44(16), 3:59(9), 11:28(30), 12:48(11))
+   part désertique ≤ 66 % sur la saison sèche ; F1 ≤ 59 % ; F2 ≤ 73 % ; F3 ≤ 52 % ; F5 ≤ 56 %
+
+[clair ≥ 8 km, niveau bas = min] 73 jours clairs ; plancher local médian 47 µg/m³ (par mois : 1:46(7), 2:48(16), 3:64(9), 11:33(30), 12:54(11))
+   part désertique ≤ 62 % sur la saison sèche ; F1 ≤ 54 % ; F2 ≤ 70 % ; F3 ≤ 46 % ; F5 ≤ 50 %
+
+Fourchette observée par fenêtre (borne basse de part_desertique_observee.py ; borne haute principale = clair ≥ 10 km, p10) contre WRF :
+  F1 propre 2020-21      observé  30– 55 %   WRF 37–62 % (central 46)   → WRF DANS la fourchette
+  F2 poussière 2020-21   observé  55– 80 %   WRF 38–65 % (central 48)   → WRF DANS la fourchette
+  F3 propre 2021-22      observé  25– 54 %   WRF 75–127 % (central 94)   → WRF AU-DESSUS
+  F5 propre 2022-23      observé  19– 57 %   WRF 35–59 % (central 44)   → WRF DANS la fourchette

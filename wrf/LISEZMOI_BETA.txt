@@ -1,0 +1,13 @@
+Modification de WRF-Chem 4.7.1 utilisée pour la configuration finale (v3) — une seule ligne : beta_sans_argile.patch
+
+chem/module_gocart_dust_afwa.F, ligne 595 (efficacité du bombardement β du schéma de poussière AFWA, dust_opt=3) :
+  code d'origine : beta=10**(13.6*massfrac(1)-6.0)   argile en fraction, β plafonné (argile ≥ 0,20) ;
+                   forme habituelle de Marticorena & Bergametti (1995), écrite avec l'argile en pourcentage
+                   (même forme dans CTSM : 13,4 × fraction d'argile, limitée à 0,20).
+  modifié       : beta=10**(0.134*massfrac(1)-6.0)  forme écrite dans le texte de LeGrand et al. (2019, GMD 12, 131, sect. 3.2),
+                   argile en fraction → β presque constant (1,00 à 1,06e-6 pour 0–20 % d'argile).
+
+Ce n'est PAS la correction d'une erreur du code : c'est un choix de modélisation qui retire l'effet de l'argile.
+Raison : avec la carte d'argile fournie avec WRF (FAO, 0–30 cm), l'erg du Djourab émettait 3 à 5 fois plus que Bodélé par unité
+de surface (β 15 à 40 fois plus grand), à l'inverse de MODIS et SEVIRI, et une autre carte mondiale (SoilGrids 2.0) diffère d'un facteur 2 à 3.
+L'émission totale baisse fortement → dust_alpha recalé (rapport, section 5.4).

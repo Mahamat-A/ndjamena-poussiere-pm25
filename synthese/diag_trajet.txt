@@ -1,0 +1,29 @@
+Coupe Bodélé → N'Djamena (628 km) — vitesses de chute du code : 0.016, 0.063, 0.185, 0.650, 2.054 cm/s
+
+F1 propre 2020-21 : AOD Bodélé MODIS 1.20 WRF 0.45 ; N'Djamena MODIS 0.08 WRF 0.25 ; baisse MODIS ÷14.36, WRF ÷1.80
+   à  149 km (quart) : WRF/MODIS ×1.10
+   à  309 km (moitié) : WRF/MODIS ×2.61
+   à  468 km (3/4) : WRF/MODIS ×1.09
+   baisse de la colonne WRF Bodélé → N'Djamena par classe (0,73→8 µm) : ÷2.45  ÷2.56  ÷2.87  ÷4.29  ÷10.73
+   émission sur la fenêtre le long de la coupe (bande ±100 km) : Bodélé 15.2 g/m², milieu 9.5, près de N'Djamena 0.0
+
+F2 poussière 2020-21 : AOD Bodélé MODIS 2.31 WRF 1.90 ; N'Djamena MODIS 0.66 WRF 0.70 ; baisse MODIS ÷3.47, WRF ÷2.73
+   à  149 km (quart) : WRF/MODIS ×0.95
+   à  309 km (moitié) : WRF/MODIS ×0.68
+   à  468 km (3/4) : WRF/MODIS ×0.72
+   baisse de la colonne WRF Bodélé → N'Djamena par classe (0,73→8 µm) : ÷1.62  ÷1.66  ÷1.77  ÷2.24  ÷4.49
+   émission sur la fenêtre le long de la coupe (bande ±100 km) : Bodélé 28.8 g/m², milieu 16.3, près de N'Djamena 0.0
+
+F3 propre 2021-22 : AOD Bodélé MODIS 1.27 WRF 0.46 ; N'Djamena MODIS 0.21 WRF 0.34 ; baisse MODIS ÷6.14, WRF ÷1.36
+   à  149 km (quart) : WRF/MODIS ×1.04
+   à  309 km (moitié) : WRF/MODIS ×1.33
+   à  468 km (3/4) : WRF/MODIS ×1.62
+   baisse de la colonne WRF Bodélé → N'Djamena par classe (0,73→8 µm) : ÷1.87  ÷1.95  ÷2.17  ÷3.18  ÷9.72
+   émission sur la fenêtre le long de la coupe (bande ±100 km) : Bodélé 12.8 g/m², milieu 9.3, près de N'Djamena 0.0
+
+F5 propre 2022-23 : AOD Bodélé MODIS 0.89 WRF 0.43 ; N'Djamena MODIS 0.08 WRF 0.28 ; baisse MODIS ÷11.25, WRF ÷1.51
+   à  149 km (quart) : WRF/MODIS ×0.98
+   à  309 km (moitié) : WRF/MODIS ×3.17
+   à  468 km (3/4) : WRF/MODIS ×1.96
+   baisse de la colonne WRF Bodélé → N'Djamena par classe (0,73→8 µm) : ÷2.05  ÷2.13  ÷2.35  ÷3.32  ÷7.78
+   émission sur la fenêtre le long de la coupe (bande ±100 km) : Bodélé 13.7 g/m², milieu 6.9, près de N'Djamena 0.0

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Pour citer ce travail, merci d'utiliser les informations ci-dessous."
+title: "Poussière désertique dans le PM2.5 de N'Djamena (Tchad) : observations et WRF-Chem"
+type: software
+authors:
+  - family-names: "Mahamat"
+    given-names: "Ali Ousmane"
+    orcid: "https://orcid.org/0009-0009-6013-2834"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/Mahamat-A/ndjamena-poussiere-pm25"
+keywords:
+  - poussière désertique
+  - PM2.5
+  - N'Djamena
+  - Tchad
+  - WRF-Chem
+  - Bodélé
+  - qualité de l'air
+abstract: >-
+  Étude indépendante de la part de la poussière désertique dans le PM2.5 mesuré à N'Djamena (station de l'ambassade
+  des États-Unis, 2020–2025). Par les seules observations, la poussière désertique fait 39 à 67 % du PM2.5 en saison
+  sèche. WRF-Chem retrouve la moyenne par compensation (fond de brume absent, épisodes trop forts) ; les causes testées
+  et restantes sont documentées. Données publiques ; pas de relecture par des pairs.

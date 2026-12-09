@@ -1,0 +1,2 @@
+239.85
+# α_essai 368.705 ; c MODIS 0.6505 (38379 pixels) ; contrôle c CAMS 0.3729

@@ -1,0 +1,1 @@
+-:h:0:so2,sulf,dms,msa,p25,bc1,bc2,oc1,oc2,seas_1,seas_2,seas_3,seas_4,p10,pv,gamn2o5,cn2o5,kn2o5,snu,sac,icn_diag,nc_diag,cldfra2,aod_out,pm2_5_dry,pm10,vis_dust

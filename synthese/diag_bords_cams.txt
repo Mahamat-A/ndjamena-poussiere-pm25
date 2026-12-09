@@ -1,0 +1,29 @@
+Poussière manquante aux bords du d01 (CAMS EAC4 contre WRF), période d'analyse de chaque fenêtre
+
+F1 (2021-01-06 → 2021-01-19) : émission WRF dans le domaine 21.8 Mt ; poussière ENTRANTE manquante (CAMS) 1.0–1.3 Mt (central 1.1, soit 5 % de l'émission WRF)
+   bord nord  : AOD poussière CAMS 0.07, WRF 0.03 ; entrée manquante 0.5 Mt
+   bord sud   : AOD poussière CAMS 0.01, WRF 0.04 ; entrée manquante 0.0 Mt
+   bord ouest : AOD poussière CAMS 0.09, WRF 0.25 ; entrée manquante 0.0 Mt
+   bord est   : AOD poussière CAMS 0.06, WRF 0.01 ; entrée manquante 0.6 Mt
+   N'Djamena : AOD poussière CAMS 0.08, WRF 0.26
+
+F2 (2021-03-18 → 2021-03-31) : émission WRF dans le domaine 64.8 Mt ; poussière ENTRANTE manquante (CAMS) 6.4–7.7 Mt (central 6.9, soit 11 % de l'émission WRF)
+   bord nord  : AOD poussière CAMS 0.22, WRF 0.23 ; entrée manquante 1.8 Mt
+   bord sud   : AOD poussière CAMS 0.26, WRF 0.30 ; entrée manquante 0.5 Mt
+   bord ouest : AOD poussière CAMS 0.42, WRF 0.69 ; entrée manquante 2.3 Mt
+   bord est   : AOD poussière CAMS 0.31, WRF 0.05 ; entrée manquante 2.3 Mt
+   N'Djamena : AOD poussière CAMS 0.53, WRF 1.00
+
+F3 (2021-12-19 → 2022-01-01) : émission WRF dans le domaine 25.5 Mt ; poussière ENTRANTE manquante (CAMS) 1.2–1.4 Mt (central 1.3, soit 5 % de l'émission WRF)
+   bord nord  : AOD poussière CAMS 0.05, WRF 0.01 ; entrée manquante 0.8 Mt
+   bord sud   : AOD poussière CAMS 0.10, WRF 0.21 ; entrée manquante 0.0 Mt
+   bord ouest : AOD poussière CAMS 0.14, WRF 0.36 ; entrée manquante 0.0 Mt
+   bord est   : AOD poussière CAMS 0.06, WRF 0.02 ; entrée manquante 0.4 Mt
+   N'Djamena : AOD poussière CAMS 0.15, WRF 0.43
+
+F5 (2022-12-09 → 2022-12-22) : émission WRF dans le domaine 19.6 Mt ; poussière ENTRANTE manquante (CAMS) 1.0–1.2 Mt (central 1.1, soit 5 % de l'émission WRF)
+   bord nord  : AOD poussière CAMS 0.06, WRF 0.01 ; entrée manquante 0.6 Mt
+   bord sud   : AOD poussière CAMS 0.02, WRF 0.05 ; entrée manquante 0.0 Mt
+   bord ouest : AOD poussière CAMS 0.09, WRF 0.28 ; entrée manquante 0.0 Mt
+   bord est   : AOD poussière CAMS 0.05, WRF 0.01 ; entrée manquante 0.4 Mt
+   N'Djamena : AOD poussière CAMS 0.08, WRF 0.31

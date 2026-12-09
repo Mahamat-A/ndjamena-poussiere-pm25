@@ -1,0 +1,7 @@
+RÈGLE B : 437 images à 09 UTC ; médiane F09 Bodélé (référence) 3.65 %
+poids médians : Bodélé 1.00, Djourab 0.05, bande 0.35, Kanem 0.13, Mourdi 0.05, Ténéré 0.05
+
+TEST 1 stabilité (174 / 263 images) : Bodélé 1.00 / 0.99, bande 0.38 / 0.24, Kanem 0.15 / 0.12, Djourab 0.05 / 0.05 → RÉUSSI
+TEST 2 vent : 377 jours avec vent à Faya ; 70 jours < 4 m/s ; F09 Bodélé ces jours-là / moyenne = 0.03 → RÉUSSI (jours ≥ 8 m/s : ×2.17)
+
+→ les deux tests passent : poids de la règle B enregistrés (règle A gardée en *_regleA.npy)

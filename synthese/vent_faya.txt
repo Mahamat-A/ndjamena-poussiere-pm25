@@ -1,0 +1,10 @@
+Vent à 10 m à Faya : ISD contre WRF d01 (heures communes, toutes les 3 h)
+
+F1 propre 2020-21 : 41 heures communes ; biais WRF +2.65 m/s ; r 0.79 ; moyennes WRF 8.5 / ISD 5.9 m/s
+   biais par moment : après-midi +2.81, matin +2.54 ; effet indicatif sur l'émission (u³ au-dessus de 6 m/s) : WRF / WRF corrigé ×3.64 ; WRF / ISD ×1.74
+
+F3 propre 2021-22 : 21 heures communes ; biais WRF +1.28 m/s ; r 0.85 ; moyennes WRF 8.2 / ISD 6.9 m/s
+   biais par moment : après-midi +0.34, matin +2.14 ; effet indicatif sur l'émission (u³ au-dessus de 6 m/s) : WRF / WRF corrigé ×1.48 ; WRF / ISD ×1.33
+
+F5 propre 2022-23 : 54 heures communes ; biais WRF +1.10 m/s ; r 0.41 ; moyennes WRF 8.4 / ISD 7.3 m/s
+   biais par moment : après-midi +1.47, matin +0.76 ; effet indicatif sur l'émission (u³ au-dessus de 6 m/s) : WRF / WRF corrigé ×1.80 ; WRF / ISD ×1.22

@@ -1,0 +1,7 @@
+Diagnostic (b), N'Djamena, aux passages MODIS (moyennes sur les passages communs)
+fenêtre                  n colonne WRF/MODIS sol WRF/mesure  PM/AOD WRF  PM/AOD obs sous 1 km centre (m)  MEE m²/g
+F1 propre 2020-21       26              2.64           0.84         329        1037       67%        846      0.74
+F2 poussière 2020-21    20              1.00           0.93         250         267       56%       1292      0.61
+F3 propre 2021-22       23              1.96           2.31         422         358       88%        548      0.74
+F5 propre 2022-23       20              3.10           1.27         275         671       75%        762      0.69
+PM/AOD : µg/m³ de PM2.5 au sol par unité d'épaisseur optique (WRF : poussière/poussière ; obs : total/total).

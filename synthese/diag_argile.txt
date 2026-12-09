@@ -1,0 +1,14 @@
+Argile 0–5 cm : WRF (clayfrac_5m) face à SoilGrids 2.0, mailles du d01 ; β d'AFWA calculé avec chacune
+région          argile WRF  SoilGrids     β WRF β SoilGr. β WRF/β SG  part de l'émission WRF (F1 F2 F3 F5)
+Bodélé                0.06       0.20   3.2e-05   4.4e-04        0.1    4.3%   2.7%   3.1%   4.5%
+Djourab               0.23       0.18   4.4e-04   2.7e-04        1.6   25.5%  23.6%  26.7%  22.8%
+Kanem                 0.07       0.29   5.3e-05   5.2e-04        0.1    4.0%   2.4%   3.3%   3.6%
+Mourdi                0.20       0.17   3.3e-04   2.8e-04        1.2    6.6%   5.9%   6.7%   6.5%
+N'Djamena ±1°         0.20       0.34   3.9e-04   5.2e-04        0.8    0.0%   0.0%   0.0%   0.0%
+
+Rapport β Djourab / Bodélé : avec l'argile WRF ×14 ; avec SoilGrids ×0.6
+Mailles de la zone où β WRF est au plafond (argile ≥ 0,20) : 37 % ; avec SoilGrids : 61 %
+F1 2020-21 propre : part de l'émission totale du domaine émise là où β WRF est au plafond : 75 %
+F2 2020-21 poussière : part de l'émission totale du domaine émise là où β WRF est au plafond : 78 %
+F3 2021-22 propre : part de l'émission totale du domaine émise là où β WRF est au plafond : 78 %
+F5 2022-23 propre : part de l'émission totale du domaine émise là où β WRF est au plafond : 75 %

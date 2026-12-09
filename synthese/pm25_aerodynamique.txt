@@ -1,0 +1,24 @@
+PM2.5 poussière WRF à coupure aérodynamique (part de la classe 1 : bas 0,57 / central 0,72 / haut 0,97 ; classe 2 exclue)
+F1 propre 2020-21 : mesure 108 µg/m³ ; part de DUST_2 dans l'ancien calcul 20 %
+  ancien   WRF    87  critère 5 ×0.80 RÉUSSI  |  8a fond ×1.04, épisodes ×0.71 (a) ÉCHEC  |  part désertique apparente 80 %
+  bas      WRF    40  critère 5 ×0.37 RÉUSSI  |  8a fond ×0.48, épisodes ×0.32 (a) RÉUSSI  |  part désertique apparente 37 %
+  central  WRF    50  critère 5 ×0.46 RÉUSSI  |  8a fond ×0.60, épisodes ×0.41 (a) RÉUSSI  |  part désertique apparente 46 %
+  haut     WRF    67  critère 5 ×0.62 RÉUSSI  |  8a fond ×0.81, épisodes ×0.55 (a) RÉUSSI  |  part désertique apparente 62 %
+
+F2 poussière 2020-21 : mesure 244 µg/m³ ; part de DUST_2 dans l'ancien calcul 21 %
+  ancien   WRF   205  critère 5 ×0.84 RÉUSSI  |  8a fond ×0.23, épisodes ×1.10 (a) ÉCHEC  |  part désertique apparente 84 %
+  bas      WRF    93  critère 5 ×0.38 RÉUSSI  |  8a fond ×0.11, épisodes ×0.50 (a) RÉUSSI  |  part désertique apparente 38 %
+  central  WRF   117  critère 5 ×0.48 RÉUSSI  |  8a fond ×0.13, épisodes ×0.63 (a) RÉUSSI  |  part désertique apparente 48 %
+  haut     WRF   158  critère 5 ×0.65 RÉUSSI  |  8a fond ×0.18, épisodes ×0.85 (a) RÉUSSI  |  part désertique apparente 65 %
+
+F3 propre 2021-22 : mesure 99 µg/m³ ; part de DUST_2 dans l'ancien calcul 20 %
+  ancien   WRF   164  critère 5 ×1.64 ÉCHEC  |  8a fond ×1.60, épisodes ×1.66 (a) ÉCHEC  |  part désertique apparente 164 %
+  bas      WRF    74  critère 5 ×0.75 RÉUSSI  |  8a fond ×0.73, épisodes ×0.75 (a) RÉUSSI  |  part désertique apparente 75 %
+  central  WRF    94  critère 5 ×0.94 RÉUSSI  |  8a fond ×0.92, épisodes ×0.95 (a) RÉUSSI  |  part désertique apparente 94 %
+  haut     WRF   126  critère 5 ×1.27 ÉCHEC  |  8a fond ×1.24, épisodes ×1.28 (a) ÉCHEC  |  part désertique apparente 127 %
+
+F5 propre 2022-23 : mesure 109 µg/m³ ; part de DUST_2 dans l'ancien calcul 21 %
+  ancien   WRF    84  critère 5 ×0.77 RÉUSSI  |  8a fond ×0.70, épisodes ×0.78 (a) RÉUSSI  |  part désertique apparente 77 %
+  bas      WRF    38  critère 5 ×0.35 RÉUSSI  |  8a fond ×0.32, épisodes ×0.35 (a) RÉUSSI  |  part désertique apparente 35 %
+  central  WRF    48  critère 5 ×0.44 RÉUSSI  |  8a fond ×0.40, épisodes ×0.44 (a) RÉUSSI  |  part désertique apparente 44 %
+  haut     WRF    65  critère 5 ×0.59 RÉUSSI  |  8a fond ×0.54, épisodes ×0.60 (a) RÉUSSI  |  part désertique apparente 59 %
