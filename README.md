@@ -7,6 +7,9 @@ Depression), and what share from local pollution (combustion, dust raised in the
 
 **Report:** [`report/report.md`](report/report.md).
 
+> **Corrections (December 2026):** the observed desert share is **43–70 %**, not 39–67 %, and the March 2021 model share is 86 %, not 60 %.
+> See [`ERRATA.md`](ERRATA.md). The text of the report is unchanged.
+
 ## Main results
 
 - **From observations alone** (US Embassy PM2.5 + airport weather observations, November–March 2020–2025, 649 days):
