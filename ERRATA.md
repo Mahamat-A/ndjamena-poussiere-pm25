@@ -1,6 +1,7 @@
 # Errata to report v1.0.0 (December 2026)
 
-Follow-up work on a dust emission scheme for Bodélé (repository `bodele-dust-scheme`) revealed errors in
+Follow-up work on a dust emission scheme for Bodélé ([doi:10.5281/zenodo.25277628](https://doi.org/10.5281/zenodo.25277628),
+repository `bodele-dust-scheme`) revealed errors in
 report v1.0.0 ([`report/report.md`](report/report.md)). The text of v1.0.0 is left unchanged; this file lists the corrections.
 
 ## 1. Observed desert share (main result)
@@ -42,4 +43,4 @@ The main message holds: desert dust makes up about half to two thirds of dry-sea
 
 Section 6.5 estimated this dust (about 11 % of the model emission over F2). It has since been measured with a WRF-Chem
 simulation with no emission and CAMS dust at the boundaries: on its own, it gives 5 to 10 % of the desert share in N'Djamena
-in the three simulated windows (report of `bodele-dust-scheme`, Section 8).
+in the three simulated windows (report of `bodele-dust-scheme`, Section 8; doi:10.5281/zenodo.25277628).
