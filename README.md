@@ -7,7 +7,8 @@ Depression), and what share from local pollution (combustion, dust raised in the
 
 **Report:** [`report/report.md`](report/report.md).
 
-> **Corrections (December 2026):** the observed desert share is **43–70 %**, not 39–67 %, and the March 2021 model share is 86 %, not 60 %.
+> **Corrections (December 2026):** the observed desert share is **46–71 %**, not 39–67 %, and the March 2021 model share is 86 %, not 60 %.
+> Version 1.0.2 also corrects the clock of part of the hourly data and keeps the storm hours at the monitor ceiling (mean PM2.5: 93 µg/m³, 136 in the dry season).
 > See [`ERRATA.md`](ERRATA.md). The text of the report is unchanged.
 
 ## Main results

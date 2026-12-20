@@ -1,4 +1,4 @@
-"""Série finale N'Djamena : OpenAQ (prioritaire) + AirNow passe 2 (jours absents d'OpenAQ) + AirNow passe 3 (anciens -999 / heures isolées).
+"""[19/12/2026 : OpenAQ recalé d'1 h sur 4 intervalles, voir RECALE.] Série finale N'Djamena : OpenAQ (prioritaire) + AirNow passe 2 (jours absents d'OpenAQ) + AirNow passe 3 (anciens -999 / heures isolées).
 Colonne source : openaq | airnow_absent | airnow_ex999. Contrôles qualité (colonne qc, 0 = bon ; 8 = invalide/suspect officiel 2021) :
   1 = valeur ≥ 985 (saturation probable du BAM-1020), 2 = valeur identique ≥ 4 h de suite (appareil bloqué),
   4 = saut > 300 µg/m³ par rapport aux deux heures voisines (pic isolé). Horodatage : fin d'heure, UTC."""
@@ -15,6 +15,16 @@ def lire_airnow(fichier):
     return s[s >= 0]
 
 o = pd.read_csv("ambassade_pm25_propre.csv", index_col=0, parse_dates=True)["pm25"].dropna()
+# Recalage d'OpenAQ (audit du 19/12/2026) : sur ces intervalles, OpenAQ est en AVANCE d'1 h (sa valeur datée T est celle de l'heure T+1).
+# Preuves : AirNow corrigé = fichier officiel 2021 à 100 % ; OpenAQ(T) = AirNow(T+1) à 90–100 % (2022-10, 2023-03/04, 2023-11 → 2024-10) ;
+# bascules aux changements d'heure américains ; corrélation ΔPM / chute de visibilité METAR décalée d'1 h dans ces périodes seulement.
+# Mai–août 2023 : pas de recouvrement, laissé tel quel (hors saison sèche). Details: ERRATA.md, Section 5.
+RECALE = [("2022-09-01 00:00", "2022-11-06 06:00"), ("2023-03-12 07:00", "2023-04-30 23:00"),
+          ("2023-11-05 06:00", "2024-11-03 06:00"), ("2025-03-09 07:00", "2025-12-31 23:00")]
+dec = pd.Series(False, index=o.index)
+for a_, b_ in RECALE: dec |= (o.index >= pd.Timestamp(a_, tz="UTC")) & (o.index < pd.Timestamp(b_, tz="UTC"))
+o.index = o.index + pd.to_timedelta(dec.astype(int).values, unit="h")
+o = o[~o.index.duplicated(keep="last")].sort_index()
 a2 = lire_airnow("airnow_recup.txt")
 a3 = pd.concat([lire_airnow("airnow_recup3.txt"), lire_airnow("airnow_recup4.txt")])
 a3 = a3[~a3.index.duplicated()]
