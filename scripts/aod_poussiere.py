@@ -59,6 +59,19 @@ def mee_bacs(npts=200):
     return np.array(out)
 
 
+def mee_bacs_kok(npts=300):
+    """MEE (m²/g) de chaque bac, Mie pondérée par la distribution en volume de Kok (2011) à l'intérieur du bac
+    (Ds = 3,4 µm, σs = 3,0, λ = 12 µm, valeurs du code AFWA) — amendement B du 13/12/2026 (PLAN_SUITE.md)."""
+    from scipy.special import erf
+    kok = lambda D: D * (1 + erf(np.log(D / 3.4e-6) / (np.sqrt(2) * np.log(3.0)))) * np.exp(-(D / 12e-6) ** 3)
+    out = []
+    for (a, b), rho in zip(BORNES, RHO_P):
+        r = np.exp(np.linspace(np.log(a), np.log(b), npts)); w = kok(2 * r)
+        k = np.array([3 * qext(2 * np.pi * ri / LAMBDA) / (4 * rho * ri) for ri in r])
+        out.append(np.trapezoid(k * w, np.log(r)) / np.trapezoid(w, np.log(r)) / 1000.0)
+    return np.array(out)
+
+
 def aod_fichier(f, mee):
     """AOD 2D (temps, j, i) et heures d'un wrfout."""
     with netCDF4.Dataset(f) as d:
@@ -76,7 +89,10 @@ def aod_fichier(f, mee):
 
 def main():
     run = Path(sys.argv[1]); dom = sys.argv[2] if len(sys.argv) > 2 else "2"
-    mee = mee_bacs()
+    import os
+    optique = os.environ.get("OPTIQUE", "kok")                       # depuis le 13/12/2026 : « kok » ; ancienne : « uniforme »
+    mee = mee_bacs_kok() if optique == "kok" else mee_bacs()
+    print("optique :", optique)
     print("MEE 550 nm (m²/g), Mie      :", np.round(mee, 3))
     print("MEE VIS_DUST d'AFWA (m²/g)  :", VIS_AFWA)
     T, A = [], []
@@ -95,7 +111,7 @@ def main():
         o.createVariable("lat", "f4", ("j", "i"))[:] = la; o.createVariable("lon", "f4", ("j", "i"))[:] = lo
         v = o.createVariable("aod_poussiere_550", "f4", ("temps", "j", "i"), zlib=True); v[:] = A
         v.long_name = "AOD poussière 550 nm, Mie, bacs et indice de WRF-Chem (1,55+0,003i)"
-        o.mee_m2_par_g = mee
+        o.mee_m2_par_g = mee; o.optique = optique
     print(run.name, f"d0{dom} : {len(T)} heures ; AOD à N'Djamena médiane {s.median():.2f}, max {s.max():.2f} ;"
           f" domaine max {A.max():.1f}")
 

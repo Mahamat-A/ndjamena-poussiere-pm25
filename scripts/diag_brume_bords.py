@@ -1,4 +1,5 @@
-"""Jours de brume de F2 (18–23/03/2021) : la poussière manquante peut-elle venir des bords du domaine ? — 09/12/2026.
+"""Jours de brume de F2 (18–23/03/2021) : la poussière manquante peut-elle venir des bords du domaine ? — 09/12/2026, repris le 22/12/2026.
+Version 2 (rapport v2.0) : AOD du modèle avec l'optique corrigée (Kok), alpha = 343,45 (synthese/alpha_final_kok.txt), bornes observées de fourchette_v3_jours.csv.
 Constat : avec ou sans vent rappelé vers ERA5, WRF donne 1–24 µg/m³ de poussière à N'Djamena ces jours-là (observé 0–139).
 Hypothèse : poussière ancienne entrée par les bords (conditions aux limites chimiques nulles dans WRF).
 Aucune nouvelle simulation. Trois tests, toutes données indépendantes de la chimie de WRF :
@@ -18,7 +19,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 B = Path(__file__).resolve().parents[1]; ND = (12.1348, 15.0557)
 MET = B / "runs_v3/2020-21_poussiere/met_em"; V3 = B / "runs_v3/2020-21_poussiere/wrf"
-FAC = float((B / "synthese/alpha_final.txt").read_text().split()[0]) / float((B / "synthese/alpha_essai.txt").read_text().split()[0])
+FAC = float((B / "synthese/alpha_final_kok.txt").read_text().split()[0]) / 368.705   # alpha recalé (optique de Kok) / alpha d'essai
 BRUME = ("2021-03-18", "2021-03-23"); EPIS = ("2021-03-24", "2021-03-30")
 
 # --- vent ERA5 (met_em) sur la grille d01, niveaux 925 et 850 hPa, centré sur les mailles de masse
@@ -71,7 +72,7 @@ def cams_aod(t, la, lo):
     k = ct.get_indexer([pd.Timestamp(t).round("3h")])[0]
     if k < 0: return np.nan
     return float(RegularGridInterpolator((clat[::-1], clon), cdu[k][::-1], bounds_error=False)((la, lo)))
-cp = netCDF4.Dataset(B / "donnees/analyse_mesures/cams_eac4_ndjamena_2021.nc")
+cp = netCDF4.Dataset(B / "donnees/cams_point/cams_eac4_ndjamena_2021.nc")
 cpt = pd.DatetimeIndex(pd.to_datetime(netCDF4.num2date(cp["valid_time"][:], cp["valid_time"].units).astype(str)))
 cams_nd = pd.DataFrame({"cams_aod_pous": np.asarray(cp["duaod550"][:, 0, 0]), "cams_pm25": np.asarray(cp["pm2p5"][:, 0, 0]) * 1e9}, index=cpt)
 
@@ -83,9 +84,8 @@ wj, wi = np.abs(wla - ND[0]).argmin(), np.abs(wlo - ND[1]).argmin()
 wrf_nd = pd.Series(wa[:, wj, wi], index=wt, name="wrf_aod_pous")
 
 # --- 1) N'Djamena jour par jour
-obs = pd.read_csv(B / "synthese/part_desertique_observee_jours.csv", index_col=0, parse_dates=True)
-haut = pd.read_csv(B / "synthese/borne_haute_observee_jours.csv", index_col=0, parse_dates=True)
-J = pd.DataFrame({"BAM": haut.pm, "pous_obs_bas": obs.desert_large, "pous_obs_haut": haut.desert_haut})
+OB = pd.read_csv(B / "synthese/fourchette_v3_jours.csv", index_col=0, parse_dates=True)
+J = pd.DataFrame({"BAM": OB.pm, "pous_obs_bas": OB.desert_bas, "pous_obs_haut": OB.desert_haut})
 J = J.join(cams_nd.resample("D").mean()).join(wrf_nd.resample("D").mean()).loc["2021-03-18":"2021-03-31"]
 
 # --- 2) trajectoires
@@ -119,6 +119,8 @@ for niv in (925, 850):
         g = TR[(TR.niv == niv) & (TR.jour >= a) & (TR.jour <= b)]; r = resume(g)
         L.append(f"   {niv} hPa, {nom} : {int(r.sorties)}/{int(r.arrivees)} trajectoires sortent du d01 ; durée médiane avant la sortie "
                  f"{r.h_sortie_med:.0f} h ; AOD poussière CAMS au point de sortie {r.aod_cams_sortie:.2f}")
+    g = TR[(TR.niv == niv) & (TR.jour >= BRUME[0]) & (TR.jour <= BRUME[1])].dropna(subset=["h_sortie"]); e = pd.Series(np.select([g.lon_s >= LO.max() - 0.6, g.lat_s >= LA.max() - 0.6, g.lat_s <= LA.min() + 0.6], ["est", "nord", "sud"], "ouest")).value_counts()
+    L.append(f"   {niv} hPa, 18–23/03, bord de sortie : " + ", ".join(f"{k} {v}" for k, v in e.items()))
     for jour, g in TR[(TR.niv == niv) & (TR.jour <= BRUME[1])].groupby("jour"):
         s = g.dropna(subset=["h_sortie"])
         bords = ", ".join(f"{la:.0f} N {lo:.0f} E" for la, lo in s[["lat_s", "lon_s"]].round(0).drop_duplicates().values[:3])
@@ -136,10 +138,10 @@ norm = BoundaryNorm(bornes, cm.N)
 kb = (ct >= BRUME[0]) & (ct < pd.Timestamp(BRUME[1]) + pd.Timedelta(days=1))
 kw = (wt >= BRUME[0]) & (wt < pd.Timestamp(BRUME[1]) + pd.Timedelta(days=1))
 cad = lambda a: a.plot([LO[0, 0], LO[0, -1], LO[-1, -1], LO[-1, 0], LO[0, 0]], [LA[0, 0], LA[0, -1], LA[-1, -1], LA[-1, 0], LA[0, 0]], "k--", lw=1)
-for n, (tit, X, Y, Z) in enumerate((("CAMS EAC4", clon, clat, np.nanmean(cdu[kb], 0)), ("WRF v3 (final α)", wlo, wla, np.nanmean(wa[kw], 0)))):
+for n, (tit, X, Y, Z) in enumerate((("CAMS EAC4", clon, clat, np.nanmean(cdu[kb], 0)), ("WRF-Chem (v3)", wlo, wla, np.nanmean(wa[kw], 0)))):
     a = fig.add_subplot(gs[0, n]); Zm = np.ma.masked_less(Z, bornes[0])
     p = a.pcolormesh(X, Y, Zm, cmap=cm, norm=norm, shading="auto"); cad(a); a.plot(ND[1], ND[0], "k*", ms=11)
-    a.set(xlim=(3, 29), ylim=(3, 25.5), aspect="equal", title=f"{tit}\nmean dust AOD 18–23/03")
+    a.set(xlim=(3, 29), ylim=(3, 25.5), aspect="equal", title=f"{tit}\nmean dust AOD 18–23 March")
 fig.colorbar(p, ax=fig.axes[:2], orientation="horizontal", fraction=0.04, pad=0.07, extend="max", label="dust AOD at 550 nm (nothing below 0.1)")
 a = fig.add_subplot(gs[0, 2])
 for (niv, t), pts in lignes.items():
@@ -147,19 +149,16 @@ for (niv, t), pts in lignes.items():
     a.plot([p_[2] for p_ in pts], [p_[1] for p_ in pts], "-", color="#2c5d8f", lw=0.8, alpha=0.8)
     a.plot(pts[-1][2], pts[-1][1], "o", color="#2c5d8f", ms=3)
 cad(a); a.plot(ND[1], ND[0], "k*", ms=11)
-a.set(xlim=(3, 29), ylim=(3, 25.5), aspect="equal", title="Back-trajectories (ERA5 wind, 925 hPa)\narrivals 18–23/03 at 00 and 12 UTC")
-a = fig.add_subplot(gs[1, :2]); x = J.index
-a.fill_between(x, J.pous_obs_bas, J.pous_obs_haut, color="0.82", step="mid", label="observed dust (range, µg/m³)")
-a.plot(x, J.cams_pm25, "o-", color="#7b5ea7", ms=4, lw=1.2, label="CAMS PM2.5 total (µg/m³)")
-a.plot(x, J.BAM, "o-", color="0.35", ms=4, lw=1.2, label="BAM PM2.5 total (µg/m³)")
-a.set_ylabel("PM2.5 (µg/m³)"); a.axvspan(pd.Timestamp(BRUME[0]) - pd.Timedelta(hours=12), pd.Timestamp(BRUME[1]) + pd.Timedelta(hours=12), color="#fff3c4", zorder=0)
-a2 = a.twinx(); a2.plot(x, J.cams_aod_pous, "s--", color="#c47a12", ms=4, label="CAMS dust AOD"); a2.plot(x, J.wrf_aod_pous, "s--", color="#1f5fa8", ms=4, label="WRF v3 dust AOD")
-a2.set_ylabel("dust AOD"); h1, l1 = a.get_legend_handles_labels(); h2, l2 = a2.get_legend_handles_labels()
-a.legend(h1 + h2, l1 + l2, fontsize=8, frameon=False, loc="upper left"); a.set_title("N'Djamena, day by day (yellow background: hazy days)")
+a.set(xlim=(3, 29), ylim=(3, 25.5), aspect="equal", title="Back-trajectories (ERA5 wind, 925 hPa)\narrivals 18–23 March at 00 and 12 UTC")
+a = fig.add_subplot(gs[1, :2]); x = J.index + pd.Timedelta(hours=12); a.axvspan(pd.Timestamp(BRUME[0]), pd.Timestamp(BRUME[1]) + pd.Timedelta(days=1), color="#fff3c4", zorder=0)
+a.plot(x, J.wrf_aod_pous, "o-", color="#d4531a", ms=6, lw=1.8, label="WRF-Chem (v3)"); a.plot(x, J.cams_aod_pous, "s-", color="#1f5fa8", ms=5, lw=1.8, label="CAMS EAC4")
+a.set(ylabel="daily mean dust AOD at 550 nm", ylim=(0, None), title="Dust column over N'Djamena, day by day (yellow: before the storm)"); a.legend(fontsize=9, frameon=False, loc="upper left")
+import matplotlib.dates as md
+a.xaxis.set_major_locator(md.DayLocator(interval=2)); a.xaxis.set_major_formatter(md.DateFormatter("%d %b"))
 a = fig.add_subplot(gs[1, 2])
 g = TR[TR.niv == 925].groupby("jour").agg(sortie=("h_sortie", lambda s: 100 * s.notna().mean()), dispo=("h_dispo", "min"))
 a.bar(g.index, g.sortie, color="#2c5d8f", width=0.8); a.set(ylabel="% of trajectories that left d01", ylim=(0, 105), title="Air coming from outside d01\n(925 hPa, by arrival day)")
-a.tick_params(axis="x", rotation=60, labelsize=8)
-for a_ in fig.axes[:3] + fig.axes[4:5] + fig.axes[6:]: a_.spines[["top", "right"]].set_visible(False)
-fig.suptitle("Hazy days of F2: can the missing dust come from the domain boundaries?", fontsize=12)
+a.xaxis.set_major_locator(md.DayLocator(interval=3)); a.xaxis.set_major_formatter(md.DateFormatter("%d %b"))
+for a_ in fig.axes[:3] + fig.axes[4:]: a_.spines[["top", "right"]].set_visible(False)
+fig.suptitle("Before the storm, 18–23 March 2021: where could the missing dust come from?", fontsize=12, y=0.95)
 out = B / "synthese/fig_diag_brume_bords.png"; fig.savefig(out, dpi=100, bbox_inches="tight"); print(out)

@@ -1,0 +1,5 @@
+range 34.6-70.6 % ; middle 52.6 % ; distance to each limit 18.0 points
+with the other choices of Section 4.3 and 4.4, all pairs (16 lower x 12 upper) : middle 45.0 to 60.3 % ; limits 24.0 to 74.7 %
+95 % interval of the middle (whole months drawn at random, 25 months) : 47-57 %
+by month : Nov 32 % ; Dec 50 % ; Jan 55 % ; Feb 62 % ; Mar 53 %
+by season : 2020-21 55 % ; 2021-22 58 % ; 2022-23 52 % ; 2023-24 55 % ; 2024-25 39 %

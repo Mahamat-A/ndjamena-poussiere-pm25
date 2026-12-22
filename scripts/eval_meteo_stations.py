@@ -125,7 +125,7 @@ print(txt); (B / "synthese/eval_meteo_stations.txt").write_text(txt + "\n")
 fig, ax = plt.subplots(1, 3, figsize=(16, 5))
 cf = {"F1 propre": "#7a9cc6", "F2 poussière": "#b3352a", "F3 propre": "#2c5d8f", "F5 propre": "#9a9a9a"}
 for fen, g_ in T.groupby("fenêtre"):
-    ax[0].scatter(g_.v_obs, g_.v_wrf, s=28, color=cf[fen], label=fen.replace("propre", "clean").replace("poussière", "dust"))
+    ax[0].scatter(g_.v_obs, g_.v_wrf, s=28, color=cf[fen], label=fen.replace(" propre", ", little dust").replace(" poussière", ", dust storms"))
     ax[1].scatter(g_.lat, g_.biais_v_nuit, s=28, color=cf[fen], marker="v"); ax[1].scatter(g_.lat, g_.biais_v_jour, s=28, color=cf[fen], marker="^")
     ax[2].scatter(g_.lat, g_.biais_t_nuit, s=28, color=cf[fen], marker="v"); ax[2].scatter(g_.lat, g_.biais_t_jour, s=28, color=cf[fen], marker="^")
 mx = max(T.v_obs.max(), T.v_wrf.max()) + 0.5; ax[0].plot([0, mx], [0, mx], color="0.5", lw=0.8)

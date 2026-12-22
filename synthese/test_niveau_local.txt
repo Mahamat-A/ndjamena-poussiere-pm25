@@ -1,0 +1,19 @@
+1) METAR with dust, November to March, winters 2020-21 to 2024-25, % by hour (UTC) : 5h 20, 6h 31, 7h 36, 8h 26, 9h 20, 10h 14, 11h 11, 12h 9, 13h 7, 14h 6, 15h 6, 16h 8, 17h 39, 18h 46, 19h 25
+   median wind of these reports (m/s) : 5h 3.1, 6h 3.1, 7h 4.6, 8h 6.2, 9h 6.7, 10h 7.2, 11h 6.7, 12h 6.7, 13h 6.5, 14h 6.7, 15h 6.7, 16h 6.2, 17h 2.6, 18h 2.6, 19h 2.6
+2) medians by class : days | PM2.5 14-16 UTC | next night | CAMS dust AOD | evening increase
+   clear all day                   172 |   37 |   38 | 0.10 |   79
+   dust only at 17-18 UTC          114 |   47 |   44 | 0.10 |  159
+   dust only at 06-08 UTC           36 |   46 |   55 | 0.12 |   91
+   dust at both, not at midday      45 |   54 |   59 | 0.10 |  140
+   dust at midday (09-16 UTC)      272 |   83 |  151 | 0.20 |   79
+3) evening increase : other days 107, dust days 79 µg/m3 ; difference -28 [-43 ; -14] ; ratio 0.73
+   by month (other / dust) : Nov 74/48 ; Dec 121/90 ; Jan 135/85 ; Feb 116/77 ; Mar 121/76
+   evening wind (17-20 UTC), median : other days 2.5, dust days 3.1 m/s
+   evening wind 0.4-2.4 m/s : other 162 (162 d), dust 204 (49 d), difference +42 [+12 ; +110]
+   evening wind 2.4-3.1 m/s : other 89 (148 d), dust 96 (92 d), difference +7 [-9 ; +23]
+   evening wind 3.1-9.0 m/s : other 55 (53 d), dust 52 (127 d), difference -3 [-13 ; +13]
+4) placebo, other days treated as dust days : 18 % (median, as in the method), 1 % (mean, negative values kept)
+5) dust days seen only in SYNOP reports (no METAR with dust or <= 5 km between 09 and 16 UTC) : 135 of 272 ; they bring 9.0 of the 34.6 points of the lower limit
+   clear all day         172 d | median daily PM2.5 67 | 14-16 UTC 37 | CAMS dust AOD 0.10
+   dust in SYNOP only    135 d | median daily PM2.5 129 | 14-16 UTC 68 | CAMS dust AOD 0.17
+   dust in METAR         137 d | median daily PM2.5 210 | 14-16 UTC 106 | CAMS dust AOD 0.26

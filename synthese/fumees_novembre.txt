@@ -1,0 +1,7 @@
+CAMS EAC4 species at N'Djamena, day classes of version 3 ; 639 days
+November, medians : dust days (13) total 0.260, dust 0.176, smoke 0.043 ; other days (112) total 0.133, dust 0.096, smoke 0.022 ; extra +0.128, of which smoke 16 %, dust 63 %
+November, means : dust days (13) total 0.256, dust 0.193, smoke 0.045 ; other days (112) total 0.146, dust 0.109, smoke 0.027 ; extra +0.110, of which smoke 16 %, dust 76 %
+   November : smoke in the total AOD of the dust days 17 %
+December-March, medians : dust days (259) total 0.278, dust 0.208, smoke 0.044 ; other days (255) total 0.148, dust 0.102, smoke 0.029 ; extra +0.130, of which smoke 11 %, dust 82 %
+December-March, means : dust days (259) total 0.332, dust 0.254, smoke 0.063 ; other days (255) total 0.186, dust 0.127, smoke 0.047 ; extra +0.146, of which smoke 11 %, dust 87 %
+   December-March : smoke in the total AOD of the dust days 19 %

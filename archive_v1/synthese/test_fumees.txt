@@ -1,0 +1,18 @@
+Test des fumées en novembre (espèces CAMS EAC4, point de N'Djamena) — 11/12/2026
+jours communs : 649
+C0 somme des espèces / AOD totale : médiane 1.000 (5e–95e centile 1.00–1.00) → OK
+
+groupe jours | fumées (OM+BC) | OM    | BC     | sulfates | poussière | totale   (médianes)
+Np       47 |          0.034 | 0.031 | 0.0040 |    0.011 |     0.111 | 0.158
+No       79 |          0.018 | 0.016 | 0.0023 |    0.006 |     0.095 | 0.124
+Dp      383 |          0.038 | 0.032 | 0.0051 |    0.010 |     0.178 | 0.235
+Do      140 |          0.030 | 0.026 | 0.0038 |    0.008 |     0.098 | 0.142
+
+R-F2 novembre (Np / No) : fumées ×1.88 (≥ 1,5 ; p = 7e-06) ; hausse fumées +0.016 contre poussière +0.016 → REMPLIE
+Témoin déc–mars (Dp / Do) : fumées ×1.29 (≥ 1,5 ; p = 8e-04) ; hausse fumées +0.009 contre poussière +0.080 → non remplie
+CONCLUSION (règle écrite avant) : FUMÉES : ce qui distingue les jours « poussière » de novembre, ce sont surtout des fumées
+
+Description (sans règle) : Spearman PM2.5 / fumées, PM2.5 / poussière
+  novembre : +0.38 / +0.33 (126 jours)
+  déc–mars : +0.24 / +0.56 (523 jours)
+  fumées médianes par mois : 11: 0.024, 12: 0.023, 1: 0.018, 2: 0.052, 3: 0.094

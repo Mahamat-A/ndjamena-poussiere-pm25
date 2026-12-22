@@ -1,0 +1,16 @@
+a) CAMS, tous les jours : 1513 jours ; mesure 98, CAMS 55 µg/m³ (-44 %) ; r journalier 0.76
+a) CAMS, poussière < 50 % de l'AOD CAMS : 373 jours ; mesure 40, CAMS 27 µg/m³ (-32 %) ; r journalier 0.36
+a) CAMS, poussière >= 50 % : 1140 jours ; mesure 117, CAMS 64 µg/m³ (-45 %) ; r journalier 0.74
+a) CAMS, nov.-mars, poussière < 50 % : 44 jours ; mesure 116, CAMS 37 µg/m³ (-69 %) ; r journalier 0.05
+a) CAMS, nov.-mars, poussière >= 50 % : 659 jours ; mesure 146, CAMS 79 µg/m³ (-46 %) ; r journalier 0.72
+b) 2020-21 propre     2021-01-06 -> 2021-01-19 : visibilité <= 5 km 2 % de 309 METAR
+b) 2020-21 poussière  2021-03-18 -> 2021-03-31 : visibilité <= 5 km 54 % de 301 METAR
+b) 2021-22 propre     2021-12-19 -> 2022-01-01 : visibilité <= 5 km 14 % de 265 METAR
+b) 2021-22 poussière  2022-03-15 -> 2022-03-28 : visibilité <= 5 km 57 % de 226 METAR
+b) 2022-23 propre     2022-12-09 -> 2022-12-22 : visibilité <= 5 km 6 % de 304 METAR
+b) 2022-23 poussière  2023-02-08 -> 2023-02-21 : visibilité <= 5 km 58 % de 308 METAR
+b) 2023-24 propre     2023-12-03 -> 2023-12-16 : visibilité <= 5 km 14 % de 289 METAR
+b) 2023-24 poussière  2024-01-24 -> 2024-02-06 : visibilité <= 5 km 67 % de 303 METAR
+b) 2024-25 propre     2025-02-08 -> 2025-02-21 : visibilité <= 5 km 5 % de 306 METAR
+b) 2024-25 poussière  2025-02-25 -> 2025-03-10 : visibilité <= 5 km 27 % de 267 METAR
+c) cycle journalier, médianes en heure locale : 00h 48, 01h 40, 02h 36, 03h 33, 04h 32, 05h 33, 06h 39, 07h 79, 08h 83, 09h 60, 10h 52, 11h 45, 12h 40, 13h 37, 14h 35, 15h 34, 16h 35, 17h 43, 18h 78, 19h 130, 20h 111, 21h 91, 22h 72, 23h 59

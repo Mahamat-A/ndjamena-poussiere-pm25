@@ -1,6 +1,6 @@
 #!/bin/bash
 # Gardien de mémoire pour wrf.exe : (1) rend les wrf.exe prioritaires pour le « tueur » de Linux (oom_score_adj = 1000),
-# afin qu'un manque de mémoire tue WRF et non Firefox ou Claude ; (2) arrête proprement WRF si la mémoire disponible
+# afin qu'un manque de mémoire tue WRF et non les autres programmes ; (2) arrête proprement WRF si la mémoire disponible
 # passe sous SEUIL_KO. Journal : gardien.log. S'arrête tout seul quand WRF est fini.
 SEUIL_KO=1000000
 MPIRUN=$1

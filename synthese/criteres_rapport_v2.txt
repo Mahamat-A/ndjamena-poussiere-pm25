@@ -1,0 +1,66 @@
+Criteria of Section 5.5, corrected observations, dust PM2.5 = 0.57 / 0.72 / 0.86 x rho.DUST_1 (22/12/2026)
+
+F1 v2
+  1 processes : deposition 0.050 cm/s, largest emission 222 g/m2 -> passed
+  2 Bodele/Kanem AOD contrast : model 1.73, MODIS 2.52 -> passed
+  3 decrease of AOD to N'Djamena : model /1.9, MODIS /14.0 -> FAILED
+  4 column over N'Djamena at the MODIS passes : x1.74 (MODIS 0.09) -> passed
+  5 dust / total measured PM2.5 : 0.37 / 0.46 / 0.55 -> passed (central), passed (high)
+  6 daily r = 0.12 ; ratio of the afternoon (12-15 UTC) / mean ratio = 0.62 -> FAILED
+  7 10 m wind bias -0.38 m/s -> passed
+  8 days with the lowest PM2.5 (7 d) : measured 57, model 34, ratio 0.60 ; column x1.67 MODIS (13 passes) -> passed
+  8 days with the highest PM2.5 (7 d) : measured 161, model 65, ratio 0.41 ; column x1.80 MODIS (13 passes) -> passed
+  8 no compensation -> passed
+  9 observed range 4-63 %, model 37-55 % -> passed (overlap)
+
+F2 v2
+  1 processes : deposition 0.088 cm/s, largest emission 602 g/m2 -> passed
+  2 Bodele/Kanem AOD contrast : model 1.87, MODIS 1.10 -> passed
+  3 decrease of AOD to N'Djamena : model /2.9, MODIS /3.5 -> passed
+  4 column over N'Djamena at the MODIS passes : x0.67 (MODIS 0.78) -> passed
+  5 dust / total measured PM2.5 : 0.37 / 0.47 / 0.56 -> passed (central), passed (high)
+  6 daily r = 0.88 ; ratio of the afternoon (12-15 UTC) / mean ratio = 1.05 -> passed
+  7 10 m wind bias -0.68 m/s -> passed
+  8 days with the lowest PM2.5 (7 d) : measured 143, model 21, ratio 0.14 ; column x0.27 MODIS (9 passes) -> FAILED
+  8 days with the highest PM2.5 (7 d) : measured 429, model 252, ratio 0.59 ; column x0.78 MODIS (11 passes) -> passed
+  8 no compensation -> FAILED
+  9 observed range 59-84 %, model 37-56 % -> FAILED (overlap)
+
+F3 v2
+  1 processes : deposition 0.053 cm/s, largest emission 317 g/m2 -> passed
+  2 Bodele/Kanem AOD contrast : model 1.89, MODIS 2.54 -> passed
+  3 decrease of AOD to N'Djamena : model /1.4, MODIS /6.0 -> FAILED
+  4 column over N'Djamena at the MODIS passes : x1.28 (MODIS 0.19) -> passed
+  5 dust / total measured PM2.5 : 0.75 / 0.94 / 1.12 -> passed (central), FAILED (high)
+  6 daily r = 0.85 ; ratio of the afternoon (12-15 UTC) / mean ratio = 1.26 -> passed
+  7 10 m wind bias -0.34 m/s -> passed
+  8 days with the lowest PM2.5 (7 d) : measured 62, model 57, ratio 0.92 ; column x1.23 MODIS (12 passes) -> passed
+  8 days with the highest PM2.5 (7 d) : measured 138, model 131, ratio 0.95 ; column x1.33 MODIS (11 passes) -> passed
+  8 no compensation -> passed
+  9 observed range 31-58 %, model 75-112 % -> FAILED (overlap)
+
+F5 v2
+  1 processes : deposition 0.046 cm/s, largest emission 199 g/m2 -> passed
+  2 Bodele/Kanem AOD contrast : model 1.76, MODIS 2.59 -> passed
+  3 decrease of AOD to N'Djamena : model /1.6, MODIS /10.9 -> FAILED
+  4 column over N'Djamena at the MODIS passes : x2.08 (MODIS 0.11) -> FAILED
+  5 dust / total measured PM2.5 : 0.35 / 0.44 / 0.53 -> passed (central), passed (high)
+  6 daily r = 0.68 ; ratio of the afternoon (12-15 UTC) / mean ratio = 1.59 -> FAILED
+  7 10 m wind bias +0.28 m/s -> passed
+  8 days with the lowest PM2.5 (7 d) : measured 82, model 33, ratio 0.40 ; column x1.49 MODIS (10 passes) -> passed
+  8 days with the highest PM2.5 (7 d) : measured 136, model 60, ratio 0.44 ; column x2.54 MODIS (11 passes) -> FAILED
+  8 no compensation -> FAILED
+  9 observed range 16-59 %, model 35-53 % -> passed (overlap)
+
+F2 v3
+  1 processes : deposition 0.088 cm/s, largest emission 1358 g/m2 -> passed
+  2 Bodele/Kanem AOD contrast : model 1.16, MODIS 1.10 -> passed
+  3 decrease of AOD to N'Djamena : model /12.2, MODIS /3.5 -> passed
+  4 column over N'Djamena at the MODIS passes : x0.66 (MODIS 0.78) -> passed
+  5 dust / total measured PM2.5 : 0.70 / 0.88 / 1.05 -> passed (central), FAILED (high)
+  6 daily r = 0.70 ; ratio of the afternoon (12-15 UTC) / mean ratio = 0.49 -> passed
+  7 10 m wind bias -0.70 m/s -> passed
+  8 days with the lowest PM2.5 (7 d) : measured 143, model 39, ratio 0.27 ; column x0.19 MODIS (9 passes) -> FAILED
+  8 days with the highest PM2.5 (7 d) : measured 429, model 474, ratio 1.10 ; column x0.79 MODIS (11 passes) -> FAILED
+  8 no compensation -> FAILED
+  9 observed range 59-84 %, model 70-105 % -> passed (overlap)

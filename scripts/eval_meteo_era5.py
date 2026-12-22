@@ -16,7 +16,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 B = Path(__file__).resolve().parents[1]
 FEN = {"F2 poussière (mars 2021)": (B / "runs_v3/2020-21_poussiere/met_em", B / "runs_v2/2020-21_poussiere/wrf", "2021-03-18", "2021-03-31"),
        "F3 propre (déc. 2021)": (B / "runs_v2/2021-22_propre/met_em", B / "runs_v2/2021-22_propre/wrf", "2021-12-19", "2022-01-01")}
-REG = {"Bodélé": (16.0, 18.0, 16.5, 18.5), "Djourab (Faya)": (16.5, 19.0, 18.5, 20.5),
+REG = {"Bodélé": (16.0, 18.0, 16.5, 18.5), "around Faya": (16.5, 19.0, 18.5, 20.5),
        "trajet Bodélé→N'Djamena": (12.5, 16.0, 14.0, 17.0), "N'Djamena": (11.6, 12.6, 14.5, 15.5)}
 NIV = {"10 m": None, "925 hPa": 92500.0, "850 hPa": 85000.0}
 
@@ -94,7 +94,7 @@ for nom, fen in FEN.items():
 
 txt = "\n".join(L); print(txt); (B / "synthese/eval_meteo_era5.txt").write_text(txt + "\n")
 
-EN = {"F2 poussière (mars 2021)": "F2 dust (March 2021)", "F3 propre (déc. 2021)": "F3 clean (Dec. 2021)"}   # textes de la figure en anglais
+EN = {"F2 poussière (mars 2021)": "F2, dust storms (March 2021)", "F3 propre (déc. 2021)": "F3, little dust (Dec. 2021)"}   # textes de la figure en anglais
 fig = plt.figure(figsize=(15, 5.2)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 0.9])
 bornes = [-3, -2, -1, -0.5, 0.5, 1, 2, 3]
 cm = ListedColormap(["#2c5d8f", "#5f8fbf", "#a9c4de", "#ffffff", "#f1b5a0", "#de7258", "#b3352a"])
@@ -103,6 +103,7 @@ for i, (nom, (LA, LO, b)) in enumerate(cartes.items()):
     a = fig.add_subplot(gs[i]); p = a.pcolormesh(LO, LA, b, cmap=cm, norm=norm, shading="auto")
     for reg, (y0, y1, x0, x1) in REG.items():
         a.plot([x0, x1, x1, x0, x0], [y0, y0, y1, y1, y0], color="k", lw=0.8)
+    for t_, x_, y_, ha_ in (("Bodélé", 16.3, 17.2, "right"), ("around Faya", 20.7, 17.8, "left"), ("path", 13.8, 14.3, "right"), ("N'Djamena", 15.7, 11.4, "left")): a.text(x_, y_, t_, fontsize=8, ha=ha_, va="center")
     a.plot(15.05, 12.13, "k*", ms=9); a.set_title(f"{EN[nom]}\nWRF − ERA5 wind speed at 925 hPa (m/s)", fontsize=10)
     a.set_xlim(8, 25); a.set_ylim(7, 23); a.set_aspect("equal")
 fig.colorbar(p, ax=fig.axes[:2], orientation="horizontal", fraction=0.05, pad=0.08, ticks=bornes, extend="both")
@@ -112,5 +113,5 @@ for (nom, s), c in zip(derive.items(), ("#b3352a", "#2c5d8f")):
 a.axvline(3, color="0.6", ls="--", lw=0.8); a.text(3.1, a.get_ylim()[0], " start of evaluation", fontsize=8, color="0.4", va="bottom")
 a.set_xlabel("simulation day"); a.set_ylabel("WRF–ERA5 vector wind difference at 925 hPa (m/s)")
 a.set_title("WRF drift without nudging\n(source area and path, 12–19 N × 14–20.5 E)", fontsize=10)
-a.legend(frameon=False, fontsize=8); a.spines[["top", "right"]].set_visible(False)
+a.set_ylim(top=8.4); a.legend(frameon=False, fontsize=8, loc="upper right"); a.spines[["top", "right"]].set_visible(False)
 out = B / "synthese/fig_eval_meteo_era5.png"; fig.savefig(out, dpi=105, bbox_inches="tight"); print(out)

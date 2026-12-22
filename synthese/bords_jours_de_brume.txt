@@ -1,0 +1,5 @@
+avant la tempête 18-23/03, tous : bords seuls 16 / 20 / 24 µg/m³ ; v3 8 ; observé 14-82 ; mesure 128
+avant la tempête, jours de poussière : bords seuls 19 / 25 / 29 µg/m³ ; v3 25 ; observé 82-136 ; mesure 182
+tempête 24-30/03 : bords seuls 25 / 32 / 38 µg/m³ ; v3 474 ; observé 313-383 ; mesure 429
+F2 : bords seuls 20 / 25 / 30 µg/m³ ; v3 256 ; observé 170-240 ; mesure 286
+par jour (f = 0,72) : 18/03 25, 19/03 27, 20/03 22, 21/03 19, 22/03 16, 23/03 14, 24/03 47, 25/03 52, 26/03 39, 27/03 26, 28/03 23, 29/03 19, 30/03 16, 31/03 11

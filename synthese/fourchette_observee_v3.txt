@@ -1,0 +1,42 @@
+Desert share of PM2.5 in N'Djamena, observations only, November-March 2020-2025 (version 3, 22/12/2026)
+valid days 639 ; dust days at midday 272 ; other days 367, of which dust reported only in the morning or evening 195 ; clear all day 172
+mean PM2.5 : dust days 198, other days 88, clear all day 74 ; local level 47-162 (on dust days 53-162) ; floor 31-46 µg/m3
+days whose local level comes from the same month of all years : 0
+
+RANGE : 34.6-70.6 %
+months : Nov 7-58 % ; Dec 32-67 % ; Jan 36-74 % ; Feb 49-76 % ; Mar 34-71 %
+seasons : 2020-21 39-71 % (120 d) ; 2021-22 43-73 % (135 d) ; 2022-23 34-70 % (136 d) ; 2023-24 36-73 % (120 d) ; 2024-25 16-63 % (128 d)
+windows : F1 4-63 % (13 d, 1 dust) ; F2 59-84 % (14 d, 9 dust) ; F3 31-58 % (13 d, 8 dust) ; F5 16-59 % (13 d, 2 dust)
+windows, flagged storm hours left out : F1 4-63 % (13 d, 1 dust) ; F2 46-79 % (12 d, 7 dust) ; F3 31-58 % (13 d, 8 dust) ; F5 16-59 % (13 d, 2 dust)
+95 % intervals (whole months drawn at random, 25 months, local level fixed) : lower 27-41, upper 67-74
+
+LOWER BOUND, other choices
+  dust seen between 08 and 16 UTC                                                35.8 %
+  dust seen between 10 and 16 UTC                                                31.7 %
+  dust seen between 09 and 15 UTC                                                34.1 %
+  dust seen between 12 and 15 UTC                                                27.9 %
+  dust seen between 06 and 16 UTC                                                39.3 %
+  dust seen between 06 and 18 UTC                                                45.9 %
+  dust seen between 06 and 18 UTC, local level from days clear all day (version 2) 45.9 %
+  local level from days clear all day                                            38.7 %
+  METAR reports only (in practice, visibility <= 5 km)                           24.0 %
+  mean instead of median for the local level                                     32.7 %
+  mean, and negative excesses kept                                               31.8 %
+  flagged storm hours left out                                                   31.4 %
+  local level x 0.75 on dust days                                                41.3 %
+  local level x 1.1 on dust days                                                 32.2 %
+  local level x 1.25 on dust days                                                28.9 %
+
+UPPER BOUND, other choices
+  clear days: visibility >= 7 km (clear days Nov/Dec/Jan/Feb/Mar: 13/3/3/1/4)    74.7 %
+  clear days: visibility >= 8 km (clear days Nov/Dec/Jan/Feb/Mar: 8/0/0/1/2)     82.9 %
+  codes from METAR only                                                          70.2 %
+  codes from METAR only, >= 7 km                                                 72.9 %
+  clear from 05 to 17 UTC                                                        69.1 %
+  clear from 06 to 16 UTC                                                        68.0 %
+  clear from 00 to 23 UTC                                                        72.0 %
+  clear from 05 to 17 UTC, visibility >= 7 km                                    72.5 %
+  clear from 06 to 16 UTC, visibility >= 7 km                                    69.0 %
+  floor from all days without dust at midday                                     65.9 %
+  mean instead of median                                                         67.3 %
+  flagged storm hours left out                                                   69.1 %

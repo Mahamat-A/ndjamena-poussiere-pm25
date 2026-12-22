@@ -1,0 +1,42 @@
+ANCIENNE (publiée 15/12) : heures saturées exclues — Fourchette observée v2 (METAR seuls pour la visibilité) — règle réparée du 15/12/2026 20h44 (après coup)
+jours valides : 634
+  S = 10 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+  S = 9 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+  S = 8 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(8), np.int64(0), np.int64(0), np.int64(1), np.int64(2)]
+  S = 7 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(13), np.int64(3), np.int64(3), np.int64(1), np.int64(4)]
+  S = 6 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(64), np.int64(30), np.int64(26), np.int64(23), np.int64(29)]
+  S = 5 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(64), np.int64(30), np.int64(26), np.int64(23), np.int64(29)]
+  S = 4 km : jours clairs par mois (nov, déc, janv, fév, mars) = [np.int64(64), np.int64(30), np.int64(26), np.int64(23), np.int64(29)]
+→ S choisi par la règle : 6 km
+
+[S = 6 km — PRINCIPALE] jours clairs 172 ; jours de poussière 462 ; niveau local indéfini 0 jours ; plancher local médian (borne haute) 39 µg/m³
+   saison sèche : 43 – 69 %
+   saison 2020-21 : 42 – 68 %  (117 jours)
+   saison 2021-22 : 51 – 71 %  (133 jours)
+   saison 2022-23 : 45 – 70 %  (136 jours)
+   saison 2023-24 : 48 – 73 %  (120 jours)
+   saison 2024-25 : 27 – 63 %  (128 jours)
+   mois : nov 22–58 % ; déc 39–65 % ; janv 50–75 % ; fév 53–75 % ; mars 41–67 %
+   fenêtres : F1 34–66 % (13 j, 8 clairs) ; F2 54–78 % (12 j, 3 clairs) ; F3 38–57 % (13 j, 5 clairs) ; F5 24–59 % (13 j, 5 clairs)
+
+[S = 7 km] jours clairs 24 ; jours de poussière 462 ; niveau local indéfini 0 jours ; plancher local médian (borne haute) 30 µg/m³
+   saison sèche : 51 – 74 %
+   saison 2020-21 : 46 – 73 %  (117 jours)
+   saison 2021-22 : 55 – 76 %  (133 jours)
+   saison 2022-23 : 51 – 74 %  (136 jours)
+   saison 2023-24 : 58 – 77 %  (120 jours)
+   saison 2024-25 : 38 – 69 %  (128 jours)
+   mois : nov 27–66 % ; déc 46–66 % ; janv 55–78 % ; fév 63–82 % ; mars 49–74 %
+   fenêtres : F1 34–70 % (13 j, 2 clairs) ; F2 62–82 % (12 j, 0 clairs) ; F3 38–58 % (13 j, 2 clairs) ; F5 34–59 % (13 j, 0 clairs)
+
+[S = 8 km] jours clairs 11 ; jours de poussière 462 ; niveau local indéfini 261 jours ; plancher local médian (borne haute) 24 µg/m³
+   saison sèche : nan – 81 %
+   saison 2020-21 : nan – 80 %  (117 jours)
+   saison 2021-22 : nan – 83 %  (133 jours)
+   saison 2022-23 : nan – 82 %  (136 jours)
+   saison 2023-24 : nan – 84 %  (120 jours)
+   saison 2024-25 : nan – 77 %  (128 jours)
+   mois : nov 32–68 % ; déc nan–81 % ; janv nan–82 % ; fév 63–85 % ; mars 60–84 %
+   fenêtres : F1 nan–76 % (13 j, 0 clairs) ; F2 69–89 % (12 j, 0 clairs) ; F3 nan–77 % (13 j, 0 clairs) ; F5 nan–78 % (13 j, 0 clairs)
+
+Rappel v1 (SYNOP gardée, 10 km ; défaut B1) : saison 39–67 % ; F1 30–55 ; F2 55–80 ; F3 25–54 ; F5 19–57 %

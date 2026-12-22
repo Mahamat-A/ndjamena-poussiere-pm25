@@ -2,7 +2,7 @@
 c = AOD MODIS (Deep Blue, Terra 9 h / Aqua 12 h UTC) / AOD poussière WRF, moyennes sur 13–20 N, 10–24 E HORS N'Djamena ±1,5°,
 mêmes passages, pixels avec ≥ 3 passages communs ; α_final = α_essai × c. Contrôle (non utilisé) : même rapport avec l'AOD poussière CAMS.
 N'Djamena et le critère 9 ne servent jamais au recalage.
-  calage_alpha.py DOSSIER_RUN_F2 ALPHA_ESSAI   ->  synthese/alpha_final.txt
+  calage_alpha.py DOSSIER_RUN_F2 ALPHA_ESSAI   ->  synthese/alpha_final_kok.txt   (optique de Kok depuis le 13/12/2026 ; valeur de la v1 : archive_v1/synthese/alpha_final.txt)
 """
 import sys
 from pathlib import Path
@@ -39,5 +39,5 @@ for k, t in enumerate(ct):
         ok = np.isfinite(w); num += cdu[k][cz][ok].sum(); den += w[ok].sum()
 c_cams = num / den if den > 0 else np.nan
 a_final = a_essai * c
-(B / "synthese/alpha_final.txt").write_text(f"{a_final:.6g}\n# α_essai {a_essai:.6g} ; c MODIS {c:.4f} ({int(zone.sum())} pixels) ; contrôle c CAMS {c_cams:.4f}\n")
+(B / "synthese/alpha_final_kok.txt").write_text(f"{a_final:.6g}\n# α_essai {a_essai:.6g} ; c MODIS {c:.4f} ({int(zone.sum())} pixels) ; contrôle c CAMS {c_cams:.4f}\n")
 print(f"α_essai {a_essai:.4g} ; c (MODIS, {int(zone.sum())} pixels) = {c:.3f} ; contrôle CAMS c = {c_cams:.3f} ; α_final = {a_final:.4g}")

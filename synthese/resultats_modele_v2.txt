@@ -1,0 +1,38 @@
+1) Configuration v2 (avant correction des sources) : part désertique WRF, mêmes heures que la mesure
+   F1 : 37 / 46 / 55 % (qc = 0 : 37 / 46 / 55) ; observé 4-63 % ; 330 h ; recoupe ; valid days only : 41 / 52 / 62 % (307 h, recoupe)
+   F2 : 37 / 47 / 56 % (qc = 0 : 39 / 49 / 59) ; observé 59-84 % ; 323 h ; ne recoupe pas ; valid days only : 37 / 47 / 56 % (323 h, ne recoupe pas)
+   F3 : 75 / 94 / 112 % (qc = 0 : 75 / 94 / 112) ; observé 31-58 % ; 334 h ; ne recoupe pas ; valid days only : 74 / 94 / 112 % (310 h, ne recoupe pas)
+   F5 : 35 / 44 / 53 % (qc = 0 : 35 / 44 / 53) ; observé 16-59 % ; 312 h ; recoupe ; valid days only : 36 / 45 / 54 % (304 h, recoupe)
+   F2 without the flagged storm hours : 12 days with 18 hours, 7 with dust ; observed 46-79 % ; v2 36 / 45 / 54 % ; v3 63 / 79 / 94 %
+   same, v3 (f = 0.72) on the dust days : 18/03 25 (observed 82-136), 24/03 111 (observed 318-378), 25/03 386 (observed 189-254), 26/03 540 (observed 142-211), 29/03 467 (observed 248-326), 30/03 431 (observed 185-264), 31/03 113 (observed 31-110)
+   same, criterion 8, PM2.5 part : v2 lowest half 0.17, highest half 0.58 ; v3 lowest half 0.18, highest half 1.06
+
+2) Configuration v3, F2, alpha = 343.5 : poussière 247 / mesure 281 µg/m³ = 70 / 88 / 105 % (323 h)
+            pm25_mesure  poussiere_v2  poussiere_v3   pm  desert_bas  desert_haut
+2021-03-18          182            18            25  182          82          136
+2021-03-19          142             3             4  142           0           96
+2021-03-20          131             2             3  131           0           85
+2021-03-21          116             3             5  116           0           70
+2021-03-22          117             3             4  117           0           71
+2021-03-23           81             3             4   81           0           35
+2021-03-24          424           120           111  424         318          378
+2021-03-25          385           259           458  385         274          340
+2021-03-26          257           239           540  257         142          211
+2021-03-27          389           298           710  389         273          343
+2021-03-28          772           376           503  772         655          726
+2021-03-29          398           276           500  398         274          352
+2021-03-30          377           196           495  377         253          331
+2021-03-31          234           114           228  234         110          189
+   jours de poussière (observés à la mi-journée) : 18/03, 24/03, 25/03, 26/03, 27/03, 28/03, 29/03, 30/03, 31/03
+   avant la tempête 18-23/03, tous : 6 jours ; mesure 128 ; v3 8 (jours 3-25) ; v2 5 ; observé 14-82 µg/m³
+   avant la tempête, jours de poussière : 1 jours ; mesure 182 ; v3 25 (jours 25-25) ; v2 18 ; observé 82-136 µg/m³
+   avant la tempête, autres jours : 5 jours ; mesure 117 ; v3 4 (jours 3-5) ; v2 2 ; observé 0-72 µg/m³
+   tempête 24-30/03 : 7 jours ; mesure 429 ; v3 474 (jours 111-710) ; v2 252 ; observé 313-383 µg/m³
+   jours dans la fourchette (v3) : 19/03, 20/03, 21/03, 22/03, 23/03
+   jours dans la fourchette : v3 5/14, v2 8/14 ; corrélation journalière avec la mesure : v3 0.70, v2 0.88 ; avec le milieu de la fourchette : v3 0.69
+   pics de nuit (18-06 UTC) : 24/03 1175, 25/03 1279, 26/03 1706, 27/03 1918, 28/03 1519, 29/03 1642, 30/03 1348 µg/m³
+   heures d'épisode où la poussière simulée dépasse le PM2.5 total mesuré : 55 %
+   rapport modèle / mesure pendant les épisodes : nuit 1.45, après-midi 0.51
+   début de l'épisode du 24/03 : BAM > 300 le 24/03 07h ; v3 > 100 le 24/03 10h (+3 h)
+   début de l'épisode du 24/03 : BAM > 300 le 24/03 07h ; v3 > 200 le 24/03 23h (+16 h)
+   début de l'épisode du 24/03 : BAM > 300 le 24/03 07h ; v3 > 300 le 25/03 00h (+17 h)

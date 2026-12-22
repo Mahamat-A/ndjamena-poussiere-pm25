@@ -6,13 +6,13 @@ authors:
   - family-names: "Mahamat"
     given-names: "Ali Ousmane"
     orcid: "https://orcid.org/0009-0009-6013-2834"
-version: "1.0.2"
+version: "2.0.0"
 doi: "10.5281/zenodo.25018306"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25018306"
     description: "DOI of all versions (concept)"
-date-released: "2026-12-20"
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/Mahamat-A/ndjamena-poussiere-pm25"
 keywords:
@@ -25,6 +25,6 @@ keywords:
   - air quality
 abstract: >-
   Study of the share of desert dust in the PM2.5 measured in N'Djamena (US Embassy monitor, 2020–2025).
-  From observations alone, desert dust makes up 46 to 71 % of PM2.5 in the dry season (corrected values, see ERRATA.md). WRF-Chem comes close to the mean
-  only through compensating errors (missing haze background, episodes too strong); the causes tested and those remaining
-  are documented. Public data.
+  From observations alone, desert dust makes up between 35 and 71 % of PM2.5 from November to March (about half, 53 %, if a single figure is needed); other reasonable choices give 24–46 % and 66–75 % for the two limits.
+  WRF-Chem does not narrow this range: its share goes from 38 to 105 % in March 2021 depending on defensible choices, and it is within the observed
+  range on none of the nine dust days. Version 2.0.0 replaces versions 1.0.0 to 1.0.2. Public data. Code: MIT; text and figures: CC BY 4.0.

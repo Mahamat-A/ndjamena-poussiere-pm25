@@ -13,7 +13,7 @@ with netCDF4.Dataset(B / "runs_v2/2021-22_propre/wrf/wrfinput_d01") as d:
     la, lo = np.asarray(d["XLAT"][0]), np.asarray(d["XLONG"][0]); erod = np.asarray(d["EROD"][0]).sum(0)
 w = np.load(B / "synthese/poids_erod_seviri_d01.npy")
 assert w.shape == erod.shape
-REG = {"Bodélé": (16, 17.8, 16.5, 19), "Djourab": (17.8, 20, 17, 21), "Kanem": (13, 16, 14, 18), "band on the path": (14.1, 16.1, 16.2, 18.0)}
+REG = {"Bodélé": (16, 17.8, 16.5, 19), "north of Faya": (17.8, 20, 17, 21), "Kanem": (13, 16, 14, 18), "band on the way": (14.1, 16.1, 16.2, 18.0)}
 bornes = [0.1, 0.2, 0.4, 0.6, 0.8, 1.0001]
 cm = plt.get_cmap("Oranges", len(bornes) - 1); norm = BoundaryNorm(bornes, cm.N)
 fig, ax = plt.subplots(1, 3, figsize=(17, 5.4))

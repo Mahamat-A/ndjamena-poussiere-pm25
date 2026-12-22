@@ -1,0 +1,21 @@
+1) Land cells with a soil layer at or below zero in the initial file (%)
+   F1 v2 : d01 0.8, d02 1.2
+   F2 v2 : d01 0.1, d02 0.3
+   F3 v2 : d01 1.5, d02 5.7
+   F5 v2 : d01 0.4, d02 2.1
+   F2 v3 : d01 0.0, d02 0.0
+2) F2, 27 km domain, land cells : no emission in v2 | vegetation fraction >= 5 % | emission 15-23 March, sum over the cells (g/m2), v2 and v3
+   Ouaddai (12.5-15 N, 20-23 E)   100 % | 100 % | v2 0.00, v3 0.00
+   Batha (13-16 N, 17-20 E)        63 % |  63 % | v2 0.68, v3 1.88
+   Ennedi (16-19 N, 21-24 E)       16 % |  16 % | v2 1.22, v3 0.10
+   east (12.5-20 N, 20-24 E)       49 % |  49 % | v2 3.25, v3 0.35
+   Bodele (16-17.8 N, 16.5-19 E)    0 % |   0 % | v2 0.60, v3 8.37
+3) Dust from the CAMS boundaries alone, % of measured PM2.5, same hours (f = 0.57 / 0.72 / 0.86)
+   F1 : 5.5 / 6.9 / 8.3 % (330 h)
+   F2 : 7.2 / 9.1 / 10.8 % (323 h)
+   F3 : 4.3 / 5.5 / 6.6 % (334 h)
+4) MODIS AOD over N'Djamena at the passes : mean | correlation with the hour of PM2.5 that contains the pass
+   F1 : 0.09 | r = -0.09 (26 passes)
+   F2 : 0.78 | r = +0.77 (20 passes)
+   F3 : 0.19 | r = -0.03 (22 passes)
+   F5 : 0.11 | r = +0.09 (20 passes)

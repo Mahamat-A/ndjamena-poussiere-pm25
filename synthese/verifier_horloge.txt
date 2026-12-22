@@ -1,0 +1,14 @@
+hours ; evening rise of PM2.5 minus sunset | lag of PM2.5 behind visibility (both in hours; a constant value means a constant clock)
+Nov 2020 - 27 Mar 2021                   | OpenAQ raw n=2730 -0.53 / -0.07 | AirNow raw + 1 h n= 230 too few     | merged n=2946 -0.53 / -0.07
+29 Mar - 15 Jun 2021                     | OpenAQ raw n=1575 +0.39 / +0.50 | AirNow raw + 1 h n= 235 too few     | merged n=1786 -0.49 / -0.50
+25 Sep - 30 Oct 2021                     | OpenAQ raw n= 835 +0.55 / +0.50 | AirNow raw + 1 h n=  20 too few     | merged n= 847 -0.44 / -0.50
+Nov 2021 - 26 Mar 2022                   | OpenAQ raw n=2935 -0.47 / -0.06 | AirNow raw + 1 h n= 326 too few     | merged n=3245 -0.47 / -0.06
+28 Mar - 15 Jun 2022                     | OpenAQ raw n=1035 +0.16 / +0.50 | AirNow raw + 1 h n= 884 +0.04 / -0.12 | merged n=1843 -0.57 / -0.50
+15 Sep - 29 Oct 2022                     | OpenAQ raw n= 797 -0.36 / -0.39 | AirNow raw + 1 h n= 271 too few     | merged n=1055 -0.48 / -0.33
+6 Nov 2022 - 11 Mar 2023                 | OpenAQ raw n=1180 -0.60 / -0.10 | AirNow raw + 1 h n=1664 -0.57 / -0.10 | merged n=2844 -0.58 / -0.09
+12 Mar - 30 Apr 2023                     | OpenAQ raw n= 473 -0.59 / +0.13 | AirNow raw + 1 h n= 270 too few     | merged n= 719 -0.62 / -0.34
+15 Sep - 28 Oct 2023 (clock uncertain)   | OpenAQ raw n= 956 -1.31 / -0.34 | AirNow raw + 1 h n=  83 too few     | merged n=1005 -0.79 / -0.38
+6 Nov 2023 - 17 Mar 2024                 | OpenAQ raw n=2618 -1.34 / -1.11 | AirNow raw + 1 h n=  85 too few     | merged n=2634 -0.57 / -0.12
+24 Mar - 15 Jun 2024                     | OpenAQ raw n= 861 -0.76 / -0.10 | AirNow raw + 1 h n=1519 -0.52 / -0.50 | merged n=1966 -0.65 / -0.21
+15 Sep - 2 Nov 2024                      | OpenAQ raw n= 962 -0.59 / -0.44 | AirNow raw + 1 h n= 149 too few     | merged n=1072 -0.61 / -0.47
+4 Nov 2024 - 8 Mar 2025                  | OpenAQ raw n=2773 -0.50 / -0.05 | AirNow raw + 1 h n=  51 too few     | merged n=2824 -0.50 / -0.05

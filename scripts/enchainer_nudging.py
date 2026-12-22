@@ -1,4 +1,4 @@
-"""Test du vent rappelé vers ERA5 (nudging) sur F2 — 09/12/2026, décision de l'auteur (« lance-la après F2 »).
+"""Test du vent rappelé vers ERA5 (nudging) sur F2 — 09/12/2026.
 Règle de réussite écrite AVANT le calcul : bilan_nudging.py (en-tête) et PLAN_SUITE.md (09/12 01h30).
 Réutilise enchainer_v3 tel quel (β de l'article, humidité corrigée, carte SEVIRI, gardien de blocage, pas de restarts),
 avec une seule différence : bloc &fdda (nudging de grille du vent u, v au-dessus de la couche limite, d01 et d02, guv = 3e-4 ;
